@@ -1,9 +1,26 @@
 const express = require('express');
+const db = require('./database/database');
 
 const app = express();
 
 const PORT = 3000;
 
+app.use(express.json());
+
+const userRoutes = require('./routes/user');
+const exerciseRoutes = require('./routes/exercise');
+const workoutRoutes = require('./routes/workout');
+
+app.use('/api/user', userRoutes);
+app.use('/api/exercise', exerciseRoutes);
+app.use('/api/workout', workoutRoutes);
+
+app.get('/api', (req, res) => {
+    res.json({
+        message: 'Az Edzőterem elindult!'
+    });
+});
+
 app.listen(PORT, () => {
-    console.log(`MotoHub backend elindult a ${PORT} porton.`);
+    console.log(`Edzőterem backend elindult a ${PORT} porton.`);
 });
