@@ -5,7 +5,12 @@ db.exec(`
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nev TEXT NOT NULL,
         email TEXT NOT NULL,
-        jelszo TEXT NOT NULL
+        jelszo TEXT NOT NULL,
+        kor INTEGER NOT NULL,
+        fogyatekossag BOOLEAN NOT NULL,
+        berlet BOOLEAN NOT NULL,
+        kepessegi_szint TEXT NOT NULL,
+    
     );
 
     CREATE TABLE IF NOT EXISTS exercises (
@@ -21,6 +26,22 @@ db.exec(`
         datum TEXT NOT NULL,
         nev TEXT NOT NULL,
         FOREIGN KEY (user_id) REFERENCES users(id)
+    );
+
+    CREATE TABLE trainers(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nev TEXT NOT NULL,
+        email TEXT NOT NULL,
+        telefonszam INT NOT NULL,
+        specializacio TEXT NOT NULL,
+
+    );
+
+    CREATED TABLE berlet(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nev TEXT NOT NULL,
+        ar INTEGER NOT NULL,
+        idotartam INT NOT NULL,
     );
 `);
 
