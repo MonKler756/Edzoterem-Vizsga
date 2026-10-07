@@ -1,6 +1,13 @@
 const db = require('./database');
 
 db.exec(`
+    CREATE TABLE IF NOT EXISTS berlet (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nev TEXT NOT NULL,
+        ar INTEGER NOT NULL,
+        idotartam INTEGER NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nev TEXT NOT NULL,
@@ -8,9 +15,9 @@ db.exec(`
         jelszo TEXT NOT NULL,
         kor INTEGER NOT NULL,
         fogyatekossag BOOLEAN NOT NULL,
-        berlet BOOLEAN NOT NULL,
+        berlet_id INTEGER,
         kepessegi_szint TEXT NOT NULL,
-    
+        FOREIGN KEY (berlet_id) REFERENCES berlet(id)
     );
 
     CREATE TABLE IF NOT EXISTS exercises (
@@ -28,20 +35,12 @@ db.exec(`
         FOREIGN KEY (user_id) REFERENCES users(id)
     );
 
-    CREATE TABLE trainers(
+    CREATE TABLE IF NOT EXISTS trainers (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nev TEXT NOT NULL,
         email TEXT NOT NULL,
-        telefonszam INT NOT NULL,
-        specializacio TEXT NOT NULL,
-
-    );
-
-    CREATED TABLE berlet(
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        nev TEXT NOT NULL,
-        ar INTEGER NOT NULL,
-        idotartam INT NOT NULL,
+        telefonszam INTEGER NOT NULL,
+        specializacio TEXT NOT NULL
     );
 `);
 
