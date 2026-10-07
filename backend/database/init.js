@@ -10,7 +10,8 @@ db.exec(`
         fogyatekossag BOOLEAN NOT NULL,
         berlet BOOLEAN NOT NULL,
         kepessegi_szint TEXT NOT NULL,
-    
+        FOREIGN KEY (berlet_id) REFERENCE (berlet),
+        
     );
 
     CREATE TABLE IF NOT EXISTS exercises (
