@@ -1,6 +1,10 @@
 const express = require('express');
 const db = require('./database/database');
 
+require('./database/init');
+
+const berletRouter = require('./routes/berlet');
+
 const app = express();
 
 const PORT = 3000;
@@ -14,6 +18,8 @@ const workoutRoutes = require('./routes/workout');
 app.use('/api/user', userRoutes);
 app.use('/api/exercise', exerciseRoutes);
 app.use('/api/workout', workoutRoutes);
+app.use('/api/berlet', berletRouter);
+
 
 app.get('/api', (req, res) => {
     res.json({
@@ -24,3 +30,5 @@ app.get('/api', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Edzőterem backend elindult a ${PORT} porton.`);
 });
+
+

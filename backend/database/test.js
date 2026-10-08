@@ -1,14 +1,8 @@
 const db = require('./database');
 
-const stmt = db.prepare(`
-    INSERT INTO exercises (nev, izomcsoport, leiras)
+const result = db.prepare(`
+    INSERT INTO berlet (nev, ar, idotartam)
     VALUES (?, ?, ?)
-`);
+`).run('Havi bérlet', 15000, 30);
 
-stmt.run(
-    'Fekvenyomás',
-    'Mell',
-    'Mellizom erősítésére szolgáló alapgyakorlat.'
-);
-
-console.log('Gyakorlat létrehozva!');
+console.log('Bérlet létrehozva:', result.lastInsertRowid);

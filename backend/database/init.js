@@ -44,4 +44,6 @@ db.exec(`
     );
 `);
 
+
+
 console.log('Adatbázis és táblák létrehozva!');
