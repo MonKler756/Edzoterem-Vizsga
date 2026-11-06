@@ -3,7 +3,6 @@ const db = require('../database/database');
 
 const router = express.Router();
 
-// Összes felhasználó lekérése
 router.get('/', (req, res) => {
     try {
         const users = db.prepare(
