@@ -1,34 +1,22 @@
 const express = require('express');
-const db = require('./database/database');
-
-require('./database/init');
-
-const berletRouter = require('./routes/berlet');
+const cors = require('cors');
 
 const app = express();
-
 const PORT = 3000;
 
+app.use(cors());
 app.use(express.json());
 
-const userRoutes = require('./routes/user');
-const exerciseRoutes = require('./routes/exercise');
-const workoutRoutes = require('./routes/workout');
+app.use('/api/tagok', require('./routes/tagok'));
+app.use('/api/edzok', require('./routes/edzok'));
+app.use('/api/orak', require('./routes/orak'));
+app.use('/api/berletek', require('./routes/berletek'));
+app.use('/api/jelentkezesek', require('./routes/jelentkezesek'));
 
-app.use('/api/user', userRoutes);
-app.use('/api/exercise', exerciseRoutes);
-app.use('/api/workout', workoutRoutes);
-app.use('/api/berlet', berletRouter);
-
-
-app.get('/api', (req, res) => {
-    res.json({
-        message: 'Az Edzőterem elindult!'
-    });
+app.use((req, res) => {
+  res.status(404).json({ error: 'Nincs ilyen útvonal' });
 });
 
 app.listen(PORT, () => {
-    console.log(`Edzőterem backend elindult a ${PORT} porton.`);
+  console.log(`Szerver fut: http://localhost:${PORT}`);
 });
-
-
