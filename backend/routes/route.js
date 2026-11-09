@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database/database');
 
-// összes tag
 router.get('/', (req, res) => {
   db.all('SELECT * FROM tagok', [], (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
@@ -10,7 +9,6 @@ router.get('/', (req, res) => {
   });
 });
 
-// egy tag
 router.get('/:id', (req, res) => {
   db.get('SELECT * FROM tagok WHERE id = ?', [req.params.id], (err, row) => {
     if (err) return res.status(500).json({ error: err.message });
@@ -19,7 +17,6 @@ router.get('/:id', (req, res) => {
   });
 });
 
-// új tag
 router.post('/', (req, res) => {
   const { nev, email, telefon, csatlakozas } = req.body;
   if (!nev || !email || !csatlakozas) {
@@ -35,7 +32,6 @@ router.post('/', (req, res) => {
   );
 });
 
-// módosítás
 router.put('/:id', (req, res) => {
   const { nev, email, telefon } = req.body;
   db.run(
@@ -49,7 +45,6 @@ router.put('/:id', (req, res) => {
   );
 });
 
-// törlés
 router.delete('/:id', (req, res) => {
   db.run('DELETE FROM tagok WHERE id = ?', [req.params.id], function (err) {
     if (err) return res.status(500).json({ error: err.message });

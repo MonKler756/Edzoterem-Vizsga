@@ -7,12 +7,16 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
+console.log('Betöltött fájl:', require.resolve('./routes/tagok'));
+
 app.use('/api/users', require('./routes/user'));
 app.use('/api/exercises', require('./routes/exercise'));
 app.use('/api/workouts', require('./routes/workout'));
 app.use('/api/berletek', require('./routes/berletek'));
 app.use('/api/edzok', require('./routes/edzok'));
 app.use('/api/orak', require('./routes/orak'));
+app.use('/api/tagberletek', require('./routes/tagberletek'));
+app.use('/api/tagok', require('./routes/tagok'));
 
 app.get('/api', (req, res) => {
     res.json({
