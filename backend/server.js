@@ -17,6 +17,7 @@ app.use('/api/edzok', require('./routes/edzok'));
 app.use('/api/orak', require('./routes/orak'));
 app.use('/api/tagberletek', require('./routes/tagberletek'));
 app.use('/api/tagok', require('./routes/tagok'));
+app.use('/api/fizetesek', require('./routes/fizetesek'));
 
 app.get('/api', (req, res) => {
     res.json({
