@@ -1,9 +1,7 @@
 const express = require('express');
+const router = express.Router();
 const db = require('../database/database');
 
-const router = express.Router();
-
-// ÖSSZES FELHASZNÁLÓ LEKÉRÉSE
 router.get('/', (req, res) => {
     try {
         const users = db.prepare(
@@ -21,7 +19,6 @@ router.get('/', (req, res) => {
     }
 });
 
-// ÚJ FELHASZNÁLÓ LÉTREHOZÁSA
 router.post('/', (req, res) => {
     try {
         const {
