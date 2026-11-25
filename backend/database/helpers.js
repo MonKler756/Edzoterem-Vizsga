@@ -13,3 +13,10 @@ function all(sql, params = []) {
 function run(sql, params = []) {
   return new Promise((resolve, reject) => {
     db.run(sql, params, function (err) {
+        if (err) return reject(err);
+      resolve({ id: this.lastID, changes: this.changes });
+    });
+  });
+}
+
+module.exports = { get, all, run };
