@@ -12,5 +12,4 @@ function all(sql, params = []) {
 }
 function run(sql, params = []) {
   return new Promise((resolve, reject) => {
-    // function kell (nem arrow), hogy a this.lastID / this.changes elérhető legyen
     db.run(sql, params, function (err) {
