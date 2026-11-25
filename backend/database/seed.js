@@ -32,7 +32,7 @@ async function seed() {
     );
   }
 
-  const exercises = [
+const exercises = [
     ['Fekvenyomás', 'mell', 'Rúddal, fekvőpadon, a rudat a mellkasig engedd le.'],
     ['Tárogatás', 'mell', 'Kézi súlyzóval, fekvőpadon.'],
     ['Guggolás', 'láb', 'Rúddal a háton, csípőig vagy mélyebbre.'],
@@ -44,43 +44,3 @@ async function seed() {
     ['Tricepsz letolás', 'kar', 'Csigás gépen, kötéllel.'],
     ['Plank', 'has', 'Alkartámasz, egyenes test, időre.'],
   ];
-  for (const [name, group, desc] of exercises) {
-    await run(
-      'INSERT OR IGNORE INTO exercises (name, muscle_group, description) VALUES (?, ?, ?)',
-      [name, group, desc]
-    );
-  }
-
-  const vanBerlete = await get('SELECT id FROM user_berletek WHERE user_id = ?', [tesztId]);
-  if (!vanBerlete) {
-    const havi = await get('SELECT id FROM berletek WHERE name = ?', ['Havi bérlet']);
-    await run(
-      `INSERT INTO user_berletek (user_id, berlet_id, start_date, end_date)
-       VALUES (?, ?, date('now'), date('now', '+30 days'))`,
-      [tesztId, havi.id]
-    );
-  }
-
-  const vanEdzese = await get('SELECT id FROM workouts WHERE user_id = ?', [tesztId]);
-  if (!vanEdzese) {
-    const w = await run(
-      `INSERT INTO workouts (user_id, date, title, notes) VALUES (?, date('now'), ?, ?)`,
-      [tesztId, 'Mell nap', 'Jól ment, következőre +2,5 kg']
-    );
-    const fekve = await get('SELECT id FROM exercises WHERE name = ?', ['Fekvenyomás']);
-    const taro = await get('SELECT id FROM exercises WHERE name = ?', ['Tárogatás']);
-    const sql = 'INSERT INTO workout_exercises (workout_id, exercise_id, sets, reps, weight) VALUES (?, ?, ?, ?, ?)';
-    await run(sql, [w.id, fekve.id, 4, 8, 60]);
-    await run(sql, [w.id, taro.id, 3, 12, 14]);
-  }
-
-  console.log('Seed adatok feltöltve');
-}
-
-if (require.main === module) {
-  seed()
-    .then(() => process.exit(0))
-    .catch((err) => { console.error(err); process.exit(1); });
-}
-
-module.exports = seed;
