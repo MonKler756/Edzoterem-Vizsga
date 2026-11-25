@@ -64,3 +64,9 @@ const exercises = [
       `INSERT INTO workouts (user_id, date, title, notes) VALUES (?, date('now'), ?, ?)`,
       [tesztId, 'Mell nap', 'Jól ment, következőre +2,5 kg']
     );
+    const fekve = await get('SELECT id FROM exercises WHERE name = ?', ['Fekvenyomás']);
+    const taro = await get('SELECT id FROM exercises WHERE name = ?', ['Tárogatás']);
+    const sql = 'INSERT INTO workout_exercises (workout_id, exercise_id, sets, reps, weight) VALUES (?, ?, ?, ?, ?)';
+    await run(sql, [w.id, fekve.id, 4, 8, 60]);
+    await run(sql, [w.id, taro.id, 3, 12, 14]);
+  }
