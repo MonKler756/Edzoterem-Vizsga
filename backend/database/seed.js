@@ -44,3 +44,5 @@ const exercises = [
     ['Tricepsz letolás', 'kar', 'Csigás gépen, kötéllel.'],
     ['Plank', 'has', 'Alkartámasz, egyenes test, időre.'],
   ];
+  for (const [name, group, desc] of exercises) {
+    await run(
