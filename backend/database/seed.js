@@ -49,3 +49,12 @@ const exercises = [
       [name, group, desc]
     );
   }
+  const vanBerlete = await get('SELECT id FROM user_berletek WHERE user_id = ?', [tesztId]);
+  if (!vanBerlete) {
+    const havi = await get('SELECT id FROM berletek WHERE name = ?', ['Havi bérlet']);
+    await run(
+      `INSERT INTO user_berletek (user_id, berlet_id, start_date, end_date)
+       VALUES (?, ?, date('now'), date('now', '+30 days'))`,
+      [tesztId, havi.id]
+    );
+  }
