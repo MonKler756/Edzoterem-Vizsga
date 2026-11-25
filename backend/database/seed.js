@@ -70,3 +70,13 @@ const exercises = [
     await run(sql, [w.id, fekve.id, 4, 8, 60]);
     await run(sql, [w.id, taro.id, 3, 12, 14]);
   }
+    console.log('Seed adatok feltöltve');
+}
+
+if (require.main === module) {
+  seed()
+    .then(() => process.exit(0))
+    .catch((err) => { console.error(err); process.exit(1); });
+}
+
+module.exports = seed;
