@@ -58,3 +58,9 @@ const exercises = [
       [tesztId, havi.id]
     );
   }
+  const vanEdzese = await get('SELECT id FROM workouts WHERE user_id = ?', [tesztId]);
+  if (!vanEdzese) {
+    const w = await run(
+      `INSERT INTO workouts (user_id, date, title, notes) VALUES (?, date('now'), ?, ?)`,
+      [tesztId, 'Mell nap', 'Jól ment, következőre +2,5 kg']
+    );
