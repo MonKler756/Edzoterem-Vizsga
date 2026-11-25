@@ -45,4 +45,7 @@ const exercises = [
     ['Plank', 'has', 'Alkartámasz, egyenes test, időre.'],
   ];
   for (const [name, group, desc] of exercises) {
-    await run(
+    await run('INSERT OR IGNORE INTO exercises (name, muscle_group, description) VALUES (?, ?, ?)',
+      [name, group, desc]
+    );
+  }
