@@ -6,3 +6,6 @@ function errorHandler(err, req, res, next) {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'Hibás JSON formátum a kérésben' });
   }
+  if (err.code === 'SQLITE_CONSTRAINT') {
+    return res.status(409).json({ error: 'Ütközés: ez az adat már létezik vagy hivatkozási hiba' });
+  }
