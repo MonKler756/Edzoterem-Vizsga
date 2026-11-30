@@ -1,9 +1,13 @@
+
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-pricing',
-  styleUrl: './pricing.component.css',
+  standalone: true,
+  imports: [],
   templateUrl: './pricing.component.html',
+  styleUrl: './pricing.component.css'
 })
-export class PricingComponent {}
+export class PricingComponent {
+
+}

@@ -1,22 +1,67 @@
-<main class="min-h-screen bg-madness-black px-6 py-24 text-white">
-  <div class="mx-auto max-w-6xl">
-    <p class="mb-4 font-bold uppercase tracking-widest text-madness-red">
-      Sátoraljaújhely
-    </p>
 
-    <h1 class="text-5xl font-black uppercase md:text-7xl">
-      SPORT <span class="text-madness-red">MADNESS</span>
-    </h1>
+<main>
+  <section
+    class="relative isolate flex min-h-[620px] items-center overflow-hidden bg-madness-black py-24 text-white sm:min-h-[680px]"
+  >
 
-    <p class="mt-6 max-w-xl text-lg text-madness-muted">
-      Üdvözlünk a Sport Madness edzőterem weboldalán!
-    </p>
+    <img
+      src="/assets/images/hero-gym.jpg"
+      alt=""
+      class="absolute inset-0 h-full w-full object-cover object-center"
+    />
 
-    <a
-      routerLink="/arak"
-      class="mt-8 inline-block rounded bg-madness-red px-8 py-3 font-bold uppercase text-white transition-colors hover:bg-red-700"
+    <div
+      class="absolute inset-0 z-10 bg-linear-to-r from-black/95 via-black/75 to-black/35"
+    ></div>
+
+    <div
+      class="absolute inset-0 z-10 bg-linear-to-t from-black/75 via-transparent to-black/10"
+    ></div>
+
+    <div class="relative z-20 mx-auto w-full max-w-7xl px-5 lg:px-8">
+
+      <div class="flex items-center gap-3">
+        <span class="h-[2px] w-6 bg-madness-red"></span>
+
+        <span class="text-[11px] font-semibold uppercase tracking-wider">
+          Sátoraljaújhely
+        </span>
+      </div>
+
+      <h1
+        class="mt-7 max-w-[1050px] text-[clamp(2.5rem,5.1vw,4.75rem)] font-black uppercase leading-[1.06] tracking-tight"
+      >
+        Üdvözlünk a
+        <span class="block">Sport Madnessben!</span>
+      </h1>
+
+      <p class="mt-7 max-w-xl text-base leading-relaxed text-zinc-200 sm:text-lg">
+        Sátoraljaújhely külvárosában, modern környezetben,
+        a legújabb gépekkel várunk!
+      </p>
+
+      <a
+        routerLink="/bemutatkozas"
+        class="mt-7 inline-flex min-h-12 items-center justify-center gap-5 rounded-lg bg-madness-red px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        Bemutatkozás
+        <span aria-hidden="true" class="text-xl">↗</span>
+      </a>
+
+    </div>
+
+    <div
+      class="absolute bottom-8 left-5 z-20 text-[10px] uppercase tracking-wider text-zinc-400 lg:left-8"
     >
-      Áraink megtekintése
-    </a>
-  </div>
+      A te tempód. A te tered.
+    </div>
+
+    <span
+      aria-hidden="true"
+      class="absolute bottom-7 right-6 z-20 text-2xl text-zinc-400 lg:right-10"
+    >
+      ↓
+    </span>
+
+  </section>
 </main>
