@@ -19,3 +19,4 @@ function requireAdmin(req, res, next) {
   }
   next();
 }
+module.exports = { verifyToken, requireAdmin };
