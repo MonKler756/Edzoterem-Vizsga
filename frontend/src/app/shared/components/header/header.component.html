@@ -1,1 +1,155 @@
-<p>header works!</p>
+
+<header class="relative z-50 border-b border-white/15 bg-madness-black text-white">
+
+  <!-- FELSŐ SOR -->
+  <div class="mx-auto flex h-24 max-w-7xl items-center justify-between px-5 lg:px-8">
+
+    <!-- LOGÓ / MÁRKANÉV -->
+    <a
+      routerLink="/"
+      (click)="closeMenu()"
+      class="flex items-center gap-3"
+      aria-label="Sport Madness főoldal"
+    >
+      <div class="flex h-12 w-12 items-center justify-center border border-madness-red bg-zinc-900 text-xl font-black italic text-white">
+        SM
+      </div>
+
+      <div class="flex flex-col">
+        <span class="text-xl font-black italic tracking-tight text-madness-red">
+          SPORT MADNESS
+        </span>
+        <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+          Sátoraljaújhely
+        </span>
+      </div>
+    </a>
+
+    <!-- CÍM ÉS NYITVATARTÁS -->
+    <div class="hidden items-center gap-6 text-xs lg:flex">
+
+      <div class="flex items-center gap-2">
+        <svg
+          class="h-5 w-5 text-madness-red"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+
+        <span>Sátoraljaújhely, Várhegy 7., 3980</span>
+      </div>
+
+      <div class="flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2">
+        <span class="h-2 w-2 rounded-full bg-madness-red"></span>
+        <span>0:00–24:00</span>
+      </div>
+    </div>
+
+    <!-- MOBIL HAMBURGER -->
+    <button
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-navigation"
+      aria-label="Navigációs menü"
+      class="rounded-md border border-zinc-700 p-3 transition hover:border-madness-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-madness-red lg:hidden"
+    >
+      @if (menuOpen()) {
+        <svg
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      } @else {
+        <svg
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      }
+    </button>
+  </div>
+
+  <!-- ASZTALI NAVIGÁCIÓ -->
+  <div class="hidden border-t border-white/10 lg:block">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-8 py-5">
+
+      <nav aria-label="Fő navigáció" class="flex items-center gap-8">
+        @for (item of navItems; track item.path) {
+          @if (item.ready) {
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="text-madness-red"
+              class="text-sm transition-colors hover:text-madness-red"
+            >
+              {{ item.label }}
+            </a>
+          } @else {
+            <span
+              class="cursor-not-allowed text-sm text-zinc-500"
+              title="Hamarosan"
+              aria-disabled="true"
+            >
+              {{ item.label }}
+            </span>
+          }
+        }
+      </nav>
+
+      <!-- NYELVEK – későbbi funkció -->
+      <div class="flex items-center gap-4 text-xs">
+        <span class="border-b border-white pb-1">HU</span>
+        <span class="text-zinc-500" title="Hamarosan">EN</span>
+        <span class="text-zinc-500" title="Hamarosan">SK</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBIL NAVIGÁCIÓ -->
+  @if (menuOpen()) {
+    <div id="mobile-navigation" class="border-t border-zinc-800 lg:hidden">
+
+      <nav aria-label="Mobil navigáció" class="flex flex-col px-5 py-4">
+        @for (item of navItems; track item.path) {
+          @if (item.ready) {
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="text-madness-red"
+              (click)="closeMenu()"
+              class="border-b border-zinc-800 py-3 text-sm transition hover:text-madness-red"
+            >
+              {{ item.label }}
+            </a>
+          } @else {
+            <span
+              class="border-b border-zinc-800 py-3 text-sm text-zinc-500"
+              aria-disabled="true"
+            >
+              {{ item.label }}
+            </span>
+          }
+        }
+      </nav>
+
+      <div class="space-y-2 px-5 pb-5 text-xs text-zinc-400">
+        <p>Sátoraljaújhely, Várhegy 7., 3980</p>
+        <p>Nyitvatartás: 0:00–24:00</p>
+      </div>
+    </div>
+  }
+</header>
