@@ -9,3 +9,5 @@ function errorHandler(err, req, res, next) {
   if (err.code === 'SQLITE_CONSTRAINT') {
     return res.status(409).json({ error: 'Ütközés: ez az adat már létezik vagy hivatkozási hiba' });
   }
+  const status = err.status || 500;
+  res.status(status).json({
