@@ -13,3 +13,5 @@ function verifyToken(req, res, next) {
     return res.status(401).json({ error: 'Érvénytelen vagy lejárt token' });
   }
 }
+function requireAdmin(req, res, next) {
+  if (!req.user || req.user.role !== 'admin') {
