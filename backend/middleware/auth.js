@@ -7,3 +7,9 @@ function verifyToken(req, res, next) {
   }
   const token = header.split(' ')[1];
   try {
+     req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch (err) {
+    return res.status(401).json({ error: 'Érvénytelen vagy lejárt token' });
+  }
+}
