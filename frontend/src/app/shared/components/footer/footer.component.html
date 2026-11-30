@@ -1,1 +1,119 @@
-<p>footer works!</p>
+
+<footer
+  class="border-t border-[#303030] bg-[#080808] px-5 pt-16 text-white md:px-10 lg:px-10"
+>
+  <div class="mx-auto max-w-[1360px]">
+
+    <div class="grid grid-cols-1 gap-12 pb-10 md:grid-cols-[1fr_2fr]">
+
+      <div class="flex flex-col items-start gap-5">
+
+        <a
+          routerLink="/"
+          aria-label="Sport Madness főoldal"
+          class="inline-block"
+        >
+          <img
+            src="/assets/images/logo.png"
+            alt="Sport Madness"
+            width="100"
+            height="65"
+            class="h-auto w-[100px] object-contain"
+          />
+        </a>
+
+        <h2 class="text-lg font-medium uppercase tracking-wide">
+          Sátoraljaújhely
+        </h2>
+
+        <div class="flex flex-col gap-1 text-sm leading-6 text-[#a7a7a7]">
+          <p>3980 Várhegy utca 7.</p>
+          <p>Nyitvatartás: 6:00–21:00</p>
+        </div>
+
+        <div class="mt-1 flex items-center gap-3">
+
+          <span
+            title="Facebook oldal"
+            aria-label="Facebook"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] text-xl font-bold text-white"
+          >
+            f
+          </span>
+
+          <span
+            title="Instagram oldal"
+            aria-label="Instagram"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] text-xl text-white"
+          >
+            ◎
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="flex flex-col gap-4">
+
+        <h3 class="text-[11px] font-medium uppercase text-[#a7a7a7]">
+          Fedezd fel
+        </h3>
+
+        <nav
+          aria-label="Lábléc navigáció"
+          class="grid grid-cols-2 gap-x-8 gap-y-3 sm:max-w-[300px]"
+        >
+
+          @for (item of navigationItems; track item.label) {
+
+            @if (item.path) {
+
+              <a
+                [routerLink]="item.path"
+                class="text-sm text-white transition-colors duration-200 hover:text-madness-red"
+              >
+                {{ item.label }}
+              </a>
+
+            } @else {
+
+              <span class="text-sm text-white">
+                {{ item.label }}
+              </span>
+
+            }
+
+          }
+
+        </nav>
+
+      </div>
+
+    </div>
+
+    <div class="border-t border-[#303030]"></div>
+
+    <div
+      class="flex flex-col justify-between gap-5 py-8 text-[11px] text-[#a7a7a7] md:flex-row md:items-center"
+    >
+
+      <p>
+        Copyright © {{ currentYear }} Sport Madness.
+      </p>
+
+      <div class="flex flex-wrap gap-x-6 gap-y-3">
+
+        <span>
+          Adatkezelési tájékoztató
+        </span>
+
+        <span>
+          Általános szerződési feltételek
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+</footer>

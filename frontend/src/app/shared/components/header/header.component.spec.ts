@@ -9,11 +9,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
-  // Mobilmenü állapota
   menuOpen = signal(false);
 
-  // A már meglévő oldalak aktívak.
-  // A többit később kapcsoljuk be.
   navItems = [
     { label: 'Bemutatkozás', path: '/bemutatkozas', ready: true },
     { label: 'Árak', path: '/arak', ready: true },

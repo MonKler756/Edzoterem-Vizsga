@@ -11,10 +11,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class HeaderComponent {
 
-  // Mobilmenü állapota
   menuOpen = signal(false);
 
-  // Navigációs menüpontok
   navItems = [
     { label: 'Bemutatkozás', path: '/bemutatkozas', ready: true },
     { label: 'Árak', path: '/arak', ready: true },
@@ -24,12 +22,10 @@ export class HeaderComponent {
     { label: 'Kapcsolat', path: '/kapcsolat', ready: true }
   ];
 
-  // Mobilmenü megnyitása / bezárása
   toggleMenu(): void {
     this.menuOpen.update(value => !value);
   }
 
-  // Mobilmenü bezárása
   closeMenu(): void {
     this.menuOpen.set(false);
   }

@@ -1,9 +1,47 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+interface FooterLink {
+  label: string;
+  path: string | null;
+}
 
 @Component({
-  imports: [],
   selector: 'app-footer',
-  styleUrl: './footer.component.css',
+  standalone: true,
+  imports: [RouterLink],
   templateUrl: './footer.component.html',
+  styleUrl: './footer.component.css'
 })
-export class FooterComponent {}
+export class FooterComponent {
+
+  readonly currentYear = new Date().getFullYear();
+
+  readonly navigationItems: FooterLink[] = [
+    {
+      label: 'Bemutatkozás',
+      path: '/bemutatkozas'
+    },
+    {
+      label: 'Árak',
+      path: '/arak'
+    },
+    {
+      label: 'Edzőink',
+      path: null
+    },
+    {
+      label: 'Galéria',
+      path: null
+    },
+    {
+      label: 'Házirend',
+      path: null
+    },
+    {
+      label: 'Kapcsolat',
+      path: '/kapcsolat'
+    }
+  ];
+
+}
