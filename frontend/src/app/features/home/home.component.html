@@ -32,7 +32,7 @@
       <a routerLink="/bemutatkozas"
         class="mt-7 inline-flex min-h-12 items-center justify-center gap-5 rounded-lg bg-madness-red px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
         Bemutatkozás
-          <img src="/assets/icons/arrow-right.svg" alt="" aria-hidden="true" width="20" height="20"
+        <img src="/assets/icons/arrow-right.svg" alt="" aria-hidden="true" width="20" height="20"
           class="transition-transform duration-200 group-hover:translate-x-1" />
       </a>
 
@@ -235,6 +235,75 @@
 
       </article>
 
+    </div>
+  </section>
+
+  <section aria-labelledby="trainers-title" class="bg-[#101010] px-5 py-20 text-white md:px-10 lg:px-[72px]">
+    <div class="mx-auto max-w-[1296px]">
+
+      <div class="flex flex-col items-start gap-4">
+
+        <div class="flex items-center gap-2">
+          <span class="h-[2px] w-5 bg-madness-red" aria-hidden="true"></span>
+
+          <p class="text-[11px] uppercase text-madness-muted">
+            Együtt könnyebb
+          </p>
+        </div>
+
+        <h2 id="trainers-title"
+          class="font-['Montserrat'] text-3xl font-extrabold uppercase leading-[1.15] sm:text-[40px]">
+          Személyi edzőink
+        </h2>
+
+        <p class="text-sm leading-[1.65] text-madness-muted">
+          Ismerd meg személyi edzőinket, akik szakértelmükkel
+          és tapasztalatukkal segítenek elérni a céljaidat.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+
+        @for (trainer of trainers; track trainer.id) {
+
+        <article class="overflow-hidden rounded-xl bg-[#151515]">
+
+          <div class="relative h-[296px] overflow-hidden bg-linear-to-b from-[#333333] to-[#171717]">
+
+            <div aria-hidden="true"
+              class="absolute left-4 top-8 font-['Montserrat'] text-2xl font-black leading-tight text-white/[0.04]">
+              SPORT<br>
+              MADNESS
+            </div>
+
+            <img [src]="trainer.image" [alt]="trainer.lastName + ' ' + trainer.firstName + ' portréja'" loading="lazy"
+              class="absolute inset-x-2 bottom-0 h-[288px] w-[calc(100%-16px)] object-contain object-bottom" />
+          </div>
+
+          <div class="flex flex-col items-start gap-4 p-6">
+
+            <h3 class="font-['Montserrat'] text-[26px] font-extrabold uppercase leading-[1.1]">
+              <span class="block">{{ trainer.lastName }}</span>
+              <span class="block">{{ trainer.firstName }}</span>
+            </h3>
+
+            <p class="text-xs text-madness-muted">
+              {{ trainer.description }}
+            </p>
+
+            <button type="button" disabled title="A részletes edzőprofilok még fejlesztés alatt állnak"
+              class="inline-flex h-12 items-center gap-4 rounded-lg border border-[#303030] px-6 text-sm text-white disabled:cursor-not-allowed">
+              Tovább
+
+              <img src="/assets/icons/arrow-up-right.svg" alt="" aria-hidden="true" width="20" height="20" />
+            </button>
+          </div>
+
+        </article>
+
+        }
+
+      </div>
     </div>
   </section>
 
