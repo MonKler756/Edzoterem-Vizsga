@@ -307,6 +307,127 @@
     </div>
   </section>
 
+<section
+  aria-labelledby="reviews-title"
+  class="bg-[#080808] px-5 py-20 text-white md:px-10 lg:px-[72px]"
+>
+  <div class="mx-auto max-w-[1296px]">
 
+    <div class="flex flex-col items-start gap-4">
 
+      <div class="flex items-center gap-2">
+        <span
+          class="h-[2px] w-5 bg-madness-red"
+          aria-hidden="true"
+        ></span>
+
+        <p class="text-[11px] uppercase text-madness-muted">
+          Közösség, ami inspirál
+        </p>
+      </div>
+
+      <h2
+        id="reviews-title"
+        class="font-['Montserrat'] text-3xl font-extrabold uppercase leading-[1.15] sm:text-[40px]"
+      >
+        A te történeted itt kezdődik
+      </h2>
+    </div>
+
+    <div
+      class="mt-8 flex gap-6 overflow-hidden"
+      aria-live="polite"
+    >
+
+      @for (review of orderedReviews(); track review.id) {
+
+        <article
+          class="flex h-[204px] w-full shrink-0 flex-col justify-between rounded-xl border border-[#303030] bg-[#151515] p-6 sm:w-[calc(50%_-_12px)] xl:w-[calc(25%_-_18px)]"
+        >
+
+        <div
+          class="flex gap-1 text-base text-madness-red"
+          [attr.aria-label]="review.rating + ' csillag az 5-ből'"
+        >
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            <span [class.opacity-25]="star > review.rating">
+              ★
+            </span>
+          }
+        </div>
+
+          <blockquote
+            class="text-sm leading-[1.7] text-[#f5f5f5]"
+          >
+            „{{ review.quote }}”
+          </blockquote>
+
+          <div class="flex items-center gap-3">
+
+            <div class="flex flex-col gap-1">
+              <p class="text-sm text-white">
+                {{ review.name }}
+              </p>
+            </div>
+          </div>
+        </article>
+      }
+
+    </div>
+
+    <div
+      class="mt-8 flex items-center justify-between gap-4"
+    >
+
+      <div class="flex items-center gap-2">
+
+        @for (review of reviews; track review.id; let i = $index) {
+          <span
+            aria-hidden="true"
+            [class]="activeReview() === i
+              ? 'h-1 w-8 rounded-full bg-madness-red'
+              : 'h-1 w-2 rounded-full bg-[#303030]'"
+          ></span>
+        }
+
+        <span class="ml-1 text-xs text-madness-muted">
+          {{ activeReview() + 1 }} / {{ reviews.length }}
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+
+        <button
+          type="button"
+          (click)="previousReview()"
+          aria-label="Előző vélemény"
+          class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] transition-colors hover:border-madness-red"
+        >
+          <img
+            src="/assets/icons/review-arrow-left.svg"
+            alt=""
+            width="20"
+            height="20"
+          />
+        </button>
+
+        <button
+          type="button"
+          (click)="nextReview()"
+          aria-label="Következő vélemény"
+          class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] transition-colors hover:border-madness-red"
+        >
+          <img
+            src="/assets/icons/review-arrow-right.svg"
+            alt=""
+            width="20"
+            height="20"
+          />
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</section>
 </main>
