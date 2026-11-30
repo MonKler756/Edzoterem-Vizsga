@@ -15,3 +15,7 @@ function verifyToken(req, res, next) {
 }
 function requireAdmin(req, res, next) {
   if (!req.user || req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Ehhez admin jogosultság kell' });
+  }
+  next();
+}
