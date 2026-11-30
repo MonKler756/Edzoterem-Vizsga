@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-madness-red: #ed2735;
+  --color-madness-red: #e52b35;
   --color-madness-black: #080808;
   --color-madness-card: #151515;
-  --color-madness-border: #333333;
-  --color-madness-muted: #a3a3a3;
+  --color-madness-border: #303030;
+  --color-madness-muted: #a7a7a7;
 }
