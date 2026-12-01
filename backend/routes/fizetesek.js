@@ -33,27 +33,40 @@ router.get('/', (req, res) => {
     }
 });
 
-router.get('/:id', (req, res) => {
+router.get('/user/:user_id', (req, res) => {
     try {
-        const fizetes = db.prepare(`
+        const fizetesek = db.prepare(`
             SELECT
-                payments.*,
-                users.nev AS tag_nev
+                payments.id,
+                payments.user_id,
+                users.nev AS tag_nev,
+                payments.user_berlet_id,
+                berlet.nev AS berlet_nev,
+                payments.osszeg,
+                payments.fizetes_datuma,
+                payments.fizetesi_mod,
+                payments.statusz
             FROM payments
-            JOIN users ON payments.user_id = users.id
-            WHERE payments.id = ?
-        `).get(req.params.id);
+            JOIN users
+                ON payments.user_id = users.id
+            JOIN user_berletek
+                ON payments.user_berlet_id = user_berletek.id
+            JOIN berlet
+                ON user_berletek.berlet_id = berlet.id
+            WHERE payments.user_id = ?
+            ORDER BY payments.id DESC
+        `).all(req.params.user_id);
 
-        if (!fizetes) {
-            return res.status(404).json({ error: 'Nem található ilyen fizetés!' });
-        }
+        res.json(fizetesek);
 
-        res.json(fizetes);
     } catch (error) {
         console.error(error);
-        res.status(500).json({ error: 'Hiba a fizetés lekérésekor!' });
+        res.status(500).json({
+            error: 'Hiba a tag fizetéseinek lekérésekor!'
+        });
     }
 });
+
 
 router.post('/', (req, res) => {
     try {
