@@ -2,15 +2,10 @@
 
   <div class="mx-auto flex h-24 max-w-7xl items-center justify-between px-5 lg:px-8">
 
-    <a
-      routerLink="/"
-      (click)="closeMenu()"
-      class="flex items-center gap-3"
-      aria-label="Sport Madness főoldal"
-    >
-        <div class="flex h-20 w-20 items-center justify-center">
+    <a routerLink="/" (click)="closeMenu()" class="flex items-center gap-3" aria-label="Sport Madness főoldal">
+      <div class="flex h-20 w-20 items-center justify-center">
         <img src="/assets/images/logo.png" alt="" class="h-full w-full object-cover object-center" />
-        </div>
+      </div>
 
 
       <div class="flex flex-col">
@@ -26,16 +21,10 @@
     <div class="hidden items-center gap-6 text-xs lg:flex">
 
       <div class="flex items-center gap-2">
-        <svg
-          class="h-5 w-5 text-madness-red"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
-        >
-          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-          <circle cx="12" cy="10" r="2.5"/>
+        <svg class="h-5 w-5 text-madness-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.5" />
         </svg>
 
         <span>Sátoraljaújhely, Várhegy 7., 3980</span>
@@ -47,36 +36,17 @@
       </div>
     </div>
 
-    <button
-      type="button"
-      (click)="toggleMenu()"
-      [attr.aria-expanded]="menuOpen()"
-      aria-controls="mobile-navigation"
+    <button type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-controls="mobile-navigation"
       aria-label="Navigációs menü"
-      class="rounded-md border border-zinc-700 p-3 transition hover:border-madness-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-madness-red lg:hidden"
-    >
+      class="rounded-md border border-zinc-700 p-3 transition hover:border-madness-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-madness-red lg:hidden">
       @if (menuOpen()) {
-        <svg
-          class="h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
-        >
-          <path d="M6 6l12 12M18 6L6 18"/>
-        </svg>
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
       } @else {
-        <svg
-          class="h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
-        >
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
       }
     </button>
   </div>
@@ -86,63 +56,120 @@
 
       <nav aria-label="Fő navigáció" class="flex items-center gap-8">
         @for (item of navItems; track item.path) {
-          @if (item.ready) {
-            <a
-              [routerLink]="item.path"
-              routerLinkActive="text-madness-red"
-              class="text-sm transition-colors hover:text-madness-red"
-            >
-              {{ item.label }}
-            </a>
-          } @else {
-            <span
-              class="cursor-not-allowed text-sm text-zinc-500"
-              title="Hamarosan"
-              aria-disabled="true"
-            >
-              {{ item.label }}
-            </span>
-          }
+        @if (item.ready) {
+        <a [routerLink]="item.path" routerLinkActive="text-madness-red"
+          class="text-sm transition-colors hover:text-madness-red">
+          {{ item.label }}
+        </a>
+        } @else {
+        <span class="cursor-not-allowed text-sm text-zinc-500" title="Hamarosan" aria-disabled="true">
+          {{ item.label }}
+        </span>
+        }
         }
       </nav>
 
-      <div class="flex items-center gap-4 text-xs">
-        <span class="border-b border-white pb-1">HU</span>
-        <span class="text-zinc-500" title="Hamarosan">EN</span>
-        <span class="text-zinc-500" title="Hamarosan">SK</span>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-4 text-xs">
+          <span class="border-b border-white pb-1">HU</span>
+          <span class="text-zinc-500" title="Hamarosan">EN</span>
+          <span class="text-zinc-500" title="Hamarosan">SK</span>
+        </div>
+
+
+        @if (session.displayName(); as userName) {
+
+        <a routerLink="/profil" routerLinkActive="border-madness-red"
+          class="flex items-center gap-3 rounded-lg border border-[#303030] px-3 py-2 transition-colors hover:border-madness-red"
+          aria-label="Profilom megnyitása">
+
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-madness-red text-sm font-bold text-white">
+            {{ userName.charAt(0).toUpperCase() }}
+          </div>
+
+          <span class="max-w-36 truncate text-sm font-semibold text-white">
+            {{ userName }}
+          </span>
+
+          <span class="text-sm text-madness-red" aria-hidden="true">
+            ›
+          </span>
+
+        </a>
+
+        } @else {
+
+        <a routerLink="/belepes"
+          class="inline-flex items-center justify-center rounded-lg border border-madness-red px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-madness-red">
+          Bejelentkezés
+        </a>
+
+        }
+
+
       </div>
     </div>
   </div>
 
   @if (menuOpen()) {
-    <div id="mobile-navigation" class="border-t border-zinc-800 lg:hidden">
+  <div id="mobile-navigation" class="border-t border-zinc-800 lg:hidden">
 
-      <nav aria-label="Mobil navigáció" class="flex flex-col px-5 py-4">
-        @for (item of navItems; track item.path) {
-          @if (item.ready) {
-            <a
-              [routerLink]="item.path"
-              routerLinkActive="text-madness-red"
-              (click)="closeMenu()"
-              class="border-b border-zinc-800 py-3 text-sm transition hover:text-madness-red"
-            >
-              {{ item.label }}
-            </a>
-          } @else {
-            <span
-              class="border-b border-zinc-800 py-3 text-sm text-zinc-500"
-              aria-disabled="true"
-            >
-              {{ item.label }}
-            </span>
-          }
-        }
-      </nav>
+    <nav aria-label="Mobil navigáció" class="flex flex-col px-5 py-4">
+      @for (item of navItems; track item.path) {
+      @if (item.ready) {
+      <a [routerLink]="item.path" routerLinkActive="text-madness-red" (click)="closeMenu()"
+        class="border-b border-zinc-800 py-3 text-sm transition hover:text-madness-red">
+        {{ item.label }}
+      </a>
+      } @else {
+      <span class="border-b border-zinc-800 py-3 text-sm text-zinc-500" aria-disabled="true">
+        {{ item.label }}
+      </span>
+      }
+      }
+    </nav>
 
-      <div class="space-y-2 px-5 pb-5 text-xs text-zinc-400">
-        <p>Sátoraljaújhely, Várhegy 7., 3980</p>
-        <p>Nyitvatartás: 0:00–24:00</p>
-      </div>
+    <div class="space-y-2 px-5 pb-5 text-xs text-zinc-400">
+      <p>Sátoraljaújhely, Várhegy 7., 3980</p>
+      <p>Nyitvatartás: 6:00–21:00</p>
     </div>
+
+
+    <div class="px-5 pb-6">
+
+      @if (session.displayName(); as userName) {
+
+      <a routerLink="/profil" (click)="closeMenu()"
+        class="flex items-center gap-3 rounded-lg border border-madness-red p-3">
+
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-madness-red font-bold text-white">
+          {{ userName.charAt(0).toUpperCase() }}
+        </div>
+
+        <div class="min-w-0">
+          <p class="truncate text-sm font-semibold text-white">
+            {{ userName }}
+          </p>
+
+          <p class="text-xs text-[#A7A7A7]">
+            Profilom megnyitása →
+          </p>
+        </div>
+
+      </a>
+
+      } @else {
+
+      <a routerLink="/belepes" (click)="closeMenu()"
+        class="flex w-full items-center justify-center rounded-lg bg-madness-red px-5 py-3 text-sm font-semibold text-white">
+        Bejelentkezés
+      </a>
+
+      }
+
+    </div>
+
+  </div>
   }
 </header>

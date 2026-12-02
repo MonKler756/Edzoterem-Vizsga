@@ -26,6 +26,24 @@ export const routes: Routes = [
         .then(m => m.ContactComponent)
   },
   {
+    path: 'belepes',
+    loadComponent: () =>
+      import('./features/auth/auth.component')
+        .then(m => m.AuthComponent)
+  },
+  {
+    path: 'vasarlas/:id',
+    loadComponent: () =>
+      import('./features/checkout/checkout.component')
+        .then(m => m.CheckoutComponent)
+  },
+  {
+    path: 'profil',
+    loadComponent: () =>
+      import('./features/profile/profile.component')
+        .then(m => m.ProfileComponent)
+  },
+  {
     path: '**',
     redirectTo: ''
   }
