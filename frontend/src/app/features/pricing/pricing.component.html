@@ -1,13 +1,17 @@
 <main class="min-h-screen bg-[#080808] text-white">
 
   <section class="px-5 pb-12 pt-20 md:px-10 lg:px-[72px]">
+
     <div class="mx-auto max-w-[1296px]">
 
       <div class="mb-6 flex items-center gap-2">
+
         <span class="h-[2px] w-5 bg-madness-red"></span>
+
         <p class="text-[11px] uppercase text-madness-muted">
           Sport Madness / Árak
         </p>
+
       </div>
 
       <h1 class="font-['Montserrat'] text-4xl font-extrabold uppercase leading-[1.15] md:text-[48px]">
@@ -16,47 +20,115 @@
 
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-madness-muted">
         Találd meg a hozzád illő edzési lehetőséget.
-        Ismerd meg jegyeink és bérleteink tervezett kategóriáit.
+        Ismerd meg jegyeink és bérleteink aktuális kínálatát.
       </p>
 
     </div>
+
   </section>
 
   <section class="px-5 pb-20 md:px-10 lg:px-[72px]" (window:resize)="updateSliderState()">
+
     <div class="mx-auto max-w-[1296px]">
+
+      @if (loading()) {
+
+      <div
+        class="flex min-h-[300px] flex-col items-center justify-center rounded-xl border border-[#303030] bg-[#151515] p-8"
+        role="status">
+
+        <div class="mb-5 h-10 w-10 animate-spin rounded-full border-4 border-[#303030] border-t-madness-red"
+          aria-hidden="true"></div>
+
+        <p class="text-sm text-madness-muted">
+          Bérletek betöltése...
+        </p>
+
+      </div>
+
+      }
+
+      @else if (errorMessage()) {
+
+      <div
+        class="flex min-h-[250px] flex-col items-center justify-center rounded-xl border border-[#303030] bg-[#151515] p-8 text-center">
+
+        <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#2A1719]" aria-hidden="true">
+
+          <span class="text-2xl text-madness-red">
+            !
+          </span>
+
+        </div>
+
+        <h2 class="font-['Montserrat'] text-xl font-bold uppercase">
+          Hiba történt
+        </h2>
+
+        <p role="alert" class="mt-3 max-w-md text-sm leading-relaxed text-madness-muted">
+          {{ errorMessage() }}
+        </p>
+
+        <button type="button" (click)="loadMemberships()"
+          class="mt-6 rounded-lg bg-madness-red px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700">
+          Újrapróbálkozás
+        </button>
+
+      </div>
+
+      }
+
+      @else if (memberships().length === 0) {
+
+      <div
+        class="flex min-h-[250px] flex-col items-center justify-center rounded-xl border border-[#303030] bg-[#151515] p-8 text-center">
+
+        <h2 class="font-['Montserrat'] text-xl font-bold uppercase">
+          Jelenleg nincs elérhető bérlet
+        </h2>
+
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-madness-muted">
+          A bérletek feltöltése folyamatban van.
+          Nézz vissza később!
+        </p>
+
+      </div>
+
+      }
+
+
+      @else {
 
       <div #membershipSlider (scroll)="updateSliderState()" aria-label="Jegyek és bérletek" tabindex="0"
         class="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
-        @for (membership of memberships; track membership.id) {
+        @for (membership of memberships(); track membership.id) {
 
         <article data-membership-card
           class="flex min-w-0 shrink-0 snap-start basis-full flex-col rounded-xl border border-[#303030] bg-[#151515] p-8 transition-colors duration-200 hover:border-madness-red md:basis-[calc((100%-24px)/2)] lg:basis-[calc((100%-48px)/3)]">
-
           <span class="mb-5 self-start rounded bg-[#252525] px-3 py-1 text-xs text-madness-muted">
             {{ membership.type }}
           </span>
 
-          <h2 class="min-h-[65px] font-['Montserrat'] text-2xl font-extrabold uppercase leading-tight">
+          <h2 class="min-h-[65px] break-words font-['Montserrat'] text-2xl font-extrabold uppercase leading-tight">
             {{ membership.name }}
           </h2>
 
           <div class="mt-6 border-b border-[#303030] pb-6">
+
             <p class="text-xl font-bold text-white">
               {{ formatPrice(membership.priceHuf) }}
             </p>
+
           </div>
 
-          <p class="mt-6 min-h-[80px] flex-1 text-sm leading-[1.7] text-madness-muted">
-            {{ membership.description }}
-          </p>
+          <a [routerLink]="['/vasarlas', membership.id]"
+            class="mt-8 inline-flex h-12 items-center justify-between gap-4 rounded-lg bg-[#E52B35] px-5 text-sm font-semibold text-white transition-colors hover:bg-red-700">
 
-            <a
-              [routerLink]="['/vasarlas', membership.id]"
-              class="mt-8 inline-flex h-12 items-center justify-between gap-4 rounded-lg bg-[#E52B35] px-5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
-            >
-              Bérlet kiválasztása
-            <img src="/assets/icons/review-arrow-right.svg" alt="Nyíl" width="15" height="15" />
+            Bérlet kiválasztása
+
+            <img src="/assets/icons/review-arrow-right.svg" alt="" aria-hidden="true" width="15" height="15" />
+
           </a>
 
         </article>
@@ -66,11 +138,13 @@
       </div>
 
       <p class="mt-4 text-sm text-madness-red">
-        12 év alatt a terem használata ingyenes <br>
+        12 év alatt a terem használata ingyenes
+        <br />
         felnőtt felügyeletével.
       </p>
 
-      @if (memberships.length > 3) {
+
+      @if (totalSlides() > 1) {
 
       <div class="mt-8 flex items-center justify-between">
 
@@ -86,10 +160,12 @@
 
         <div class="flex items-center gap-2">
 
+
           <button type="button" (click)="slideMembership(-1)" [disabled]="!canGoPrevious()" aria-label="Előző bérletek"
             class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] text-xl text-white transition-colors hover:border-madness-red disabled:cursor-not-allowed disabled:opacity-30">
             ←
           </button>
+
 
           <button type="button" (click)="slideMembership(1)" [disabled]="!canGoNext()" aria-label="Következő bérletek"
             class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] text-xl text-white transition-colors hover:border-madness-red disabled:cursor-not-allowed disabled:opacity-30">
@@ -97,8 +173,13 @@
           </button>
 
         </div>
+
       </div>
+
       }
+
+      }
+
     </div>
   </section>
 </main>

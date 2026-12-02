@@ -65,10 +65,12 @@
           Találd meg a hozzád illő bérletet.
         </p>
 
-        <a routerLink="/arak"
-          class="inline-flex items-center gap-1 self-start text-sm text-[#e52b35] transition-opacity hover:opacity-70">
-          Tovább <span aria-hidden="true">↗</span>
-        </a>
+        <span class="inline-flex items-center gap-1 self-start text-sm text-[#e52b35]" title="Edzőink oldal">
+          <a routerLink="/arak"
+            class="mt-auto self-start rounded-lg border border-[#303030] px-6 py-3 text-sm text-white transition-colors hover:border-madness-red hover:bg-madness-red">
+            Tovább ↗
+          </a>
+        </span>
       </article>
 
       <article
@@ -85,8 +87,11 @@
           Nézz körül, mielőtt megérkezel.
         </p>
 
-        <span class="inline-flex items-center gap-1 self-start text-sm text-[#e52b35]" title="Galéria hamarosan">
-          Tovább <span aria-hidden="true">↗</span>
+        <span class="inline-flex items-center gap-1 self-start text-sm text-[#e52b35]" title="Edzőink oldal">
+          <a routerLink="/galeria" disabled
+            class="mt-auto self-start rounded-lg border border-[#303030] px-6 py-3 text-sm text-white transition-colors hover:border-madness-red hover:bg-madness-red">
+            Tovább ↗
+          </a>
         </span>
       </article>
 
@@ -105,12 +110,10 @@
         </p>
 
         <span class="inline-flex items-center gap-1 self-start text-sm text-[#e52b35]" title="Edzőink oldal">
-          <a
-          routerLink="/edzoink"
-          class="mt-auto self-start rounded-lg border border-[#303030] px-6 py-3 text-sm text-white transition-colors hover:border-madness-red hover:bg-madness-red"
-        >
-          Tovább ↗
-        </a>
+          <a routerLink="/edzoink"
+            class="mt-auto self-start rounded-lg border border-[#303030] px-6 py-3 text-sm text-white transition-colors hover:border-madness-red hover:bg-madness-red">
+            Tovább ↗
+          </a>
         </span>
       </article>
 
@@ -243,182 +246,135 @@
     </div>
   </section>
 
-<section
-  id="edzoink"
-  class="w-full bg-[#101010] px-5 py-20 text-white md:px-10 lg:px-[72px]"
->
-  <div class="mx-auto w-full max-w-[1296px]">
+  <section id="edzoink" class="w-full bg-[#101010] px-5 py-20 text-white md:px-10 lg:px-[72px]">
+    <div class="mx-auto w-full max-w-[1296px]">
 
-    <div class="mb-8 w-full">
+      <div class="mb-8 w-full">
 
-      <div class="mb-4 flex items-center gap-2">
-        <span
-          class="h-[2px] w-5 bg-madness-red"
-        ></span>
+        <div class="mb-4 flex items-center gap-2">
+          <span class="h-[2px] w-5 bg-madness-red"></span>
 
-        <p class="text-[11px] uppercase text-madness-muted">
-          Együtt könnyebb
+          <p class="text-[11px] uppercase text-madness-muted">
+            Együtt könnyebb
+          </p>
+        </div>
+
+        <h2 class="font-['Montserrat'] text-3xl font-extrabold uppercase leading-[1.15] md:text-[40px]">
+          Személyi edzőink
+        </h2>
+
+        <p class="mt-4 text-sm leading-[1.65] text-madness-muted">
+          Ismerd meg személyi edzőinket, akik szakértelmükkel
+          és tapasztalatukkal segítenek elérni a céljaidat.
         </p>
+
       </div>
-
-      <h2
-        class="font-['Montserrat'] text-3xl font-extrabold uppercase leading-[1.15] md:text-[40px]"
-      >
-        Személyi edzőink
-      </h2>
-
-      <p class="mt-4 text-sm leading-[1.65] text-madness-muted">
-        Ismerd meg személyi edzőinket, akik szakértelmükkel
-        és tapasztalatukkal segítenek elérni a céljaidat.
-      </p>
-
-    </div>
-    @if (trainersLoading()) {
+      @if (trainersLoading()) {
 
       <p class="py-10 text-sm text-madness-muted">
         Edzők betöltése...
       </p>
 
-    } @else if (trainersError()) {
+      } @else if (trainersError()) {
       <div class="rounded-xl border border-[#303030] p-6">
 
         <p class="text-sm text-madness-muted">
           {{ trainersError() }}
         </p>
 
-        <button
-          type="button"
-          (click)="loadTrainers()"
-          class="mt-4 rounded-lg bg-madness-red px-5 py-3 text-sm text-white"
-        >
+        <button type="button" (click)="loadTrainers()"
+          class="mt-4 rounded-lg bg-madness-red px-5 py-3 text-sm text-white">
           Újrapróbálkozás
         </button>
 
       </div>
 
-    } @else if (trainers().length === 0) {
+      } @else if (trainers().length === 0) {
       <p class="py-10 text-sm text-madness-muted">
         Jelenleg nincs megjeleníthető edző.
       </p>
 
-    } @else {
-      <div
-        class="grid w-full min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4"
-      >
+      } @else {
+      <div class="grid w-full min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
 
         @for (trainer of trainers(); track trainer.id) {
-          <article
-            class="flex w-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#151515]"
-          >
-            <div
-              class="relative h-[296px] w-full shrink-0 overflow-hidden bg-gradient-to-br from-[#333333] to-[#171717]"
-            >
+        <article class="flex w-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#151515]">
+          <div class="relative h-[296px] w-full shrink-0 overflow-hidden bg-gradient-to-br from-[#333333] to-[#171717]">
 
-              <img
-                [src]="trainer.image"
-                [alt]="trainer.lastName + ' ' + trainer.firstName + ' portréja'"
-                (error)="onTrainerImageError($event)"
-                loading="lazy"
-                class="h-full w-full object-cover object-top"
-              />
+            <img [src]="trainer.image" [alt]="trainer.lastName + ' ' + trainer.firstName + ' portréja'"
+              (error)="onTrainerImageError($event)" loading="lazy" class="h-full w-full object-cover object-top" />
 
-            </div>
-            <div
-              class="flex min-h-[201px] w-full flex-1 flex-col p-6"
-            >
+          </div>
+          <div class="flex min-h-[201px] w-full flex-1 flex-col p-6">
 
-              <h3
-                class="break-words font-['Montserrat'] text-[26px] font-extrabold uppercase leading-[1.1]"
-              >
-                <span class="block">
-                  {{ trainer.lastName }}
-                </span>
+            <h3 class="break-words font-['Montserrat'] text-[26px] font-extrabold uppercase leading-[1.1]">
+              <span class="block">
+                {{ trainer.lastName }}
+              </span>
 
-                <span class="block">
-                  {{ trainer.firstName }}
-                </span>
-              </h3>
+              <span class="block">
+                {{ trainer.firstName }}
+              </span>
+            </h3>
 
-              <p
-                class="mt-4 text-xs leading-relaxed text-madness-muted"
-              >
-                {{ trainer.description }}
-              </p>
+            <p class="mt-4 text-xs leading-relaxed text-madness-muted">
+              {{ trainer.description }}
+            </p>
 
-              <button
-                type="button"
-                title="Edzői profiloldalak hamarosan"
-                class="mt-auto self-start rounded-lg border border-[#303030] px-6 py-3 text-sm text-white opacity-50"
-              >
-                Tovább ↗
-              </button>
+            <button type="button" title="Edzői profiloldalak hamarosan"
+              class="mt-auto self-start rounded-lg border border-[#303030] px-6 py-3 text-sm text-white opacity-50">
+              Tovább ↗
+            </button>
 
-            </div>
+          </div>
 
-          </article>
+        </article>
 
         }
 
       </div>
 
-    }
+      }
 
-  </div>
-</section>
+    </div>
+  </section>
 
 
-<section
-  aria-labelledby="reviews-title"
-  class="bg-[#080808] px-5 py-20 text-white md:px-10 lg:px-[72px]"
->
-  <div class="mx-auto max-w-[1296px]">
+  <section aria-labelledby="reviews-title" class="bg-[#080808] px-5 py-20 text-white md:px-10 lg:px-[72px]">
+    <div class="mx-auto max-w-[1296px]">
 
-    <div class="flex flex-col items-start gap-4">
+      <div class="flex flex-col items-start gap-4">
 
-      <div class="flex items-center gap-2">
-        <span
-          class="h-[2px] w-5 bg-madness-red"
-          aria-hidden="true"
-        ></span>
+        <div class="flex items-center gap-2">
+          <span class="h-[2px] w-5 bg-madness-red" aria-hidden="true"></span>
 
-        <p class="text-[11px] uppercase text-madness-muted">
-          Közösség, ami inspirál
-        </p>
+          <p class="text-[11px] uppercase text-madness-muted">
+            Közösség, ami inspirál
+          </p>
+        </div>
+
+        <h2 id="reviews-title"
+          class="font-['Montserrat'] text-3xl font-extrabold uppercase leading-[1.15] sm:text-[40px]">
+          A te történeted itt kezdődik
+        </h2>
       </div>
 
-      <h2
-        id="reviews-title"
-        class="font-['Montserrat'] text-3xl font-extrabold uppercase leading-[1.15] sm:text-[40px]"
-      >
-        A te történeted itt kezdődik
-      </h2>
-    </div>
+      <div class="mt-8 flex gap-6 overflow-hidden" aria-live="polite">
 
-    <div
-      class="mt-8 flex gap-6 overflow-hidden"
-      aria-live="polite"
-    >
-
-      @for (review of orderedReviews(); track review.id) {
+        @for (review of orderedReviews(); track review.id) {
 
         <article
-          class="flex h-[204px] w-full shrink-0 flex-col justify-between rounded-xl border border-[#303030] bg-[#151515] p-6 sm:w-[calc(50%_-_12px)] xl:w-[calc(25%_-_18px)]"
-        >
+          class="flex h-[204px] w-full shrink-0 flex-col justify-between rounded-xl border border-[#303030] bg-[#151515] p-6 sm:w-[calc(50%_-_12px)] xl:w-[calc(25%_-_18px)]">
 
-        <div
-          class="flex gap-1 text-base text-madness-red"
-          [attr.aria-label]="review.rating + ' csillag az 5-ből'"
-        >
-          @for (star of [1, 2, 3, 4, 5]; track star) {
+          <div class="flex gap-1 text-base text-madness-red" [attr.aria-label]="review.rating + ' csillag az 5-ből'">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
             <span [class.opacity-25]="star > review.rating">
               ★
             </span>
-          }
-        </div>
+            }
+          </div>
 
-          <blockquote
-            class="text-sm leading-[1.7] text-[#f5f5f5]"
-          >
+          <blockquote class="text-sm leading-[1.7] text-[#f5f5f5]">
             „{{ review.quote }}”
           </blockquote>
 
@@ -431,63 +387,40 @@
             </div>
           </div>
         </article>
-      }
-
-    </div>
-
-    <div
-      class="mt-8 flex items-center justify-between gap-4"
-    >
-
-      <div class="flex items-center gap-2">
-
-        @for (review of reviews; track review.id; let i = $index) {
-          <span
-            aria-hidden="true"
-            [class]="activeReview() === i
-              ? 'h-1 w-8 rounded-full bg-madness-red'
-              : 'h-1 w-2 rounded-full bg-[#303030]'"
-          ></span>
         }
 
-        <span class="ml-1 text-xs text-madness-muted">
-          {{ activeReview() + 1 }} / {{ reviews.length }}
-        </span>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="mt-8 flex items-center justify-between gap-4">
 
-        <button
-          type="button"
-          (click)="previousReview()"
-          aria-label="Előző vélemény"
-          class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] transition-colors hover:border-madness-red"
-        >
-          <img
-            src="/assets/icons/review-arrow-left.svg"
-            alt=""
-            width="20"
-            height="20"
-          />
-        </button>
+        <div class="flex items-center gap-2">
 
-        <button
-          type="button"
-          (click)="nextReview()"
-          aria-label="Következő vélemény"
-          class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] transition-colors hover:border-madness-red"
-        >
-          <img
-            src="/assets/icons/review-arrow-right.svg"
-            alt=""
-            width="20"
-            height="20"
-          />
-        </button>
+          @for (review of reviews; track review.id; let i = $index) {
+          <span aria-hidden="true" [class]="activeReview() === i
+              ? 'h-1 w-8 rounded-full bg-madness-red'
+              : 'h-1 w-2 rounded-full bg-[#303030]'"></span>
+          }
 
+          <span class="ml-1 text-xs text-madness-muted">
+            {{ activeReview() + 1 }} / {{ reviews.length }}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+
+          <button type="button" (click)="previousReview()" aria-label="Előző vélemény"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] transition-colors hover:border-madness-red">
+            <img src="/assets/icons/review-arrow-left.svg" alt="" width="20" height="20" />
+          </button>
+
+          <button type="button" (click)="nextReview()" aria-label="Következő vélemény"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] transition-colors hover:border-madness-red">
+            <img src="/assets/icons/review-arrow-right.svg" alt="" width="20" height="20" />
+          </button>
+
+        </div>
       </div>
+
     </div>
-
-  </div>
-</section>
+  </section>
 </main>

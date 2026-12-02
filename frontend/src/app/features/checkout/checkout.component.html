@@ -16,7 +16,32 @@
       Valódi fizetés vagy bérletaktiválás nem történik.
     </p>
 
-    @if (membership; as item) {
+    
+@if (loading()) {
+
+  <div class="mt-10 rounded-xl border border-[#303030] p-8">
+    <p class="text-sm text-madness-muted">
+      Bérlet betöltése...
+    </p>
+  </div>
+
+} @else if (errorMessage()) {
+
+  <div class="mt-10 rounded-xl border border-[#303030] p-8">
+    <p role="alert" class="text-sm text-madness-muted">
+      {{ errorMessage() }}
+    </p>
+
+    <a
+      routerLink="/arak"
+      class="mt-5 inline-block text-sm text-madness-red"
+    >
+      Vissza a bérletekhez
+    </a>
+  </div>
+
+} @else if (membership(); as item) {
+
 
       <section
         class="mt-10 rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8"
@@ -26,7 +51,7 @@
         </h2>
 
         <p class="mt-3 text-sm leading-relaxed text-[#A7A7A7]">
-          {{ item.description }}
+          {{ item.description }} nap
         </p>
 
         <div class="my-8 border-t border-[#303030]"></div>

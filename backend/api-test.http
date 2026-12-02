@@ -46,10 +46,10 @@ POST http://localhost:3000/api/edzok
 Content-Type: application/json
 
 {
-  "nev": "Aaranyi Márk",
-  "email": "kovacs.peter@example.com",
-  "telefonszam": "+36301234567",
-  "specializacio": "Személyi edző"
+  "nev": "Barna Péter",
+  "email": "thor@example.com",
+  "telefonszam": "+36204341512",
+  "specializacio": "Kratos"
 }
 
 ### Edző törlése
@@ -60,9 +60,9 @@ POST http://localhost:3000/api/berletek
 Content-Type: application/json
 
 {
-  "nev": "Éves bérlet",
-  "ar": 120000,
-  "idotartam": 365
+  "nev": "Havi korlátlan felnőtt bérlet",
+  "ar": 15000,
+  "idotartam": 30
 }
 
 ### Bérlet módosítása
