@@ -1,0 +1,140 @@
+
+<main class="min-h-screen bg-[#080808] px-5 py-20 text-white">
+
+  <div class="mx-auto max-w-[760px]">
+
+    <p class="mb-4 text-xs uppercase tracking-widest text-[#E52B35]">
+      Sport Madness / Bérletvásárlás
+    </p>
+
+    <h1 class="font-['Montserrat'] text-3xl font-extrabold uppercase md:text-4xl">
+      Vásárlás áttekintése
+    </h1>
+
+    <p class="mt-4 text-sm leading-relaxed text-[#A7A7A7]">
+      Ez a vásárlási folyamat frontendbemutatója.
+      Valódi fizetés vagy bérletaktiválás nem történik.
+    </p>
+
+    @if (membership; as item) {
+
+      <section
+        class="mt-10 rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8"
+      >
+        <h2 class="text-xl font-bold uppercase">
+          {{ item.name }}
+        </h2>
+
+        <p class="mt-3 text-sm leading-relaxed text-[#A7A7A7]">
+          {{ item.description }}
+        </p>
+
+        <div class="my-8 border-t border-[#303030]"></div>
+
+        <div class="flex items-center justify-between gap-4">
+          <span class="text-sm text-[#A7A7A7]">
+            Bérlet ára
+          </span>
+
+          <strong class="text-right text-lg">
+            {{ formatPrice(item.priceHuf) }}
+          </strong>
+        </div>
+      </section>
+
+      @if (!session.displayName()) {
+
+        <section
+          class="mt-6 rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8"
+        >
+          <h2 class="text-xl font-bold">
+            Folytatás bejelentkezéssel
+          </h2>
+
+          <p class="mt-3 text-sm leading-relaxed text-[#A7A7A7]">
+            A vásárlási folyamat megtekintéséhez lépj be
+            a demó felületre, vagy válaszd a regisztrációt.
+          </p>
+
+          <a
+            routerLink="/belepes"
+            [queryParams]="{ returnUrl: '/vasarlas/' + item.id }"
+            class="mt-6 inline-flex rounded-lg bg-[#E52B35] px-6 py-3 text-sm font-semibold text-white"
+          >
+            Bejelentkezés / Regisztráció →
+          </a>
+        </section>
+
+      } @else {
+
+        <section
+          class="mt-6 rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8"
+        >
+          <p class="text-sm text-[#A7A7A7]">
+            Demó felhasználó
+          </p>
+
+          <p class="mt-2 font-semibold">
+            {{ session.displayName() }}
+          </p>
+
+          <div class="my-6 border-t border-[#303030]"></div>
+
+          @if (!demoFinished()) {
+
+            <p class="text-sm leading-relaxed text-[#A7A7A7]">
+              A következő gomb kizárólag a frontend
+              vásárlási folyamatát szemlélteti.
+              Nem indít fizetést vagy rendelést.
+            </p>
+
+            <button
+              type="button"
+              (click)="finishDemo()"
+              class="mt-6 w-full rounded-lg bg-[#E52B35] px-6 py-4 text-sm font-semibold text-white hover:bg-red-700"
+            >
+              Demófolyamat lezárása →
+            </button>
+
+          } @else {
+
+            <div role="status" class="rounded-lg bg-[#202020] p-5">
+              <h3 class="font-bold text-white">
+                A bemutatófolyamat véget ért.
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-[#A7A7A7]">
+                Nem történt rendelés, pénzmozgás vagy
+                bérletaktiválás.
+              </p>
+            </div>
+
+          }
+        </section>
+
+      }
+
+      <a
+        routerLink="/arak"
+        class="mt-8 inline-block text-sm text-[#A7A7A7] hover:text-white"
+      >
+        ← Vissza a bérletekhez
+      </a>
+
+    } @else {
+
+      <div class="mt-10 rounded-xl border border-[#303030] p-8">
+        <p>Nem található ilyen bérlet.</p>
+
+        <a
+          routerLink="/arak"
+          class="mt-5 inline-block text-[#E52B35]"
+        >
+          Vissza az árakhoz
+        </a>
+      </div>
+
+    }
+
+  </div>
+</main>

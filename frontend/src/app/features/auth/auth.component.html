@@ -1,0 +1,124 @@
+<main class="min-h-screen bg-[#080808] px-5 py-20 text-white">
+
+    <div class="mx-auto max-w-[480px]">
+
+        <div class="mb-8 text-center">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#E52B35]">
+                Sport Madness
+            </p>
+
+            <h1 class="mt-4 font-['Montserrat'] text-3xl font-extrabold uppercase">
+                {{ mode() === 'login' ? 'Bejelentkezés' : 'Regisztráció' }}
+            </h1>
+
+            <p class="mt-3 text-sm text-[#A7A7A7]">
+                A bérletvásárlási folyamat bemutatója.
+            </p>
+        </div>
+
+        <div class="rounded-xl border border-[#303030] bg-[#151515] p-6 sm:p-8">
+
+            <div class="mb-8 grid grid-cols-2 gap-2 rounded-lg bg-[#080808] p-1">
+
+                <button type="button" (click)="setMode('login')" [class.bg-[#E52B35]]="mode() === 'login'"
+                    class="rounded-md px-4 py-3 text-sm font-medium">
+                    Bejelentkezés
+                </button>
+
+                <button type="button" (click)="setMode('register')" [class.bg-[#E52B35]]="mode() === 'register'"
+                    class="rounded-md px-4 py-3 text-sm font-medium">
+                    Regisztráció
+                </button>
+            </div>
+
+            <form #authForm="ngForm" (ngSubmit)="submit(authForm)" novalidate class="flex flex-col gap-5">
+
+                @if (mode() === 'register') {
+                <div>
+                    <label for="auth-name" class="mb-2 block text-sm">
+                        Teljes név
+                    </label>
+
+                    <input id="auth-name" name="name" type="text" [(ngModel)]="formData.name" #nameField="ngModel"
+                        required minlength="2" autocomplete="name" placeholder="Teszt Elek"
+                        class="h-12 w-full rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm outline-none focus:border-[#E52B35]" />
+
+                    @if (nameField.invalid && nameField.touched) {
+                    <p class="mt-2 text-xs text-[#E52B35]">
+                        Adj meg legalább 2 karaktert!
+                    </p>
+                    }
+                </div>
+                }
+
+                <div>
+                    <label for="auth-email" class="mb-2 block text-sm">
+                        E-mail-cím
+                    </label>
+
+                    <input id="auth-email" name="email" type="email" [(ngModel)]="formData.email" #emailField="ngModel"
+                        required email autocomplete="off" placeholder="teszt@example.com"
+                        class="h-12 w-full rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm outline-none focus:border-[#E52B35]" />
+
+                    @if (emailField.invalid && emailField.touched) {
+                    <p class="mt-2 text-xs text-[#E52B35]">
+                        Adj meg egy érvényes e-mail-címet!
+                    </p>
+                    }
+                </div>
+
+                <div>
+                    <label for="auth-password" class="mb-2 block text-sm">
+                        Jelszó
+                    </label>
+
+                    <input id="auth-password" name="password" type="password" [(ngModel)]="formData.password"
+                        #passwordField="ngModel" required minlength="8" autocomplete="off"
+                        placeholder="Legalább 8 karakter"
+                        class="h-12 w-full rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm outline-none focus:border-[#E52B35]" />
+
+                    @if (passwordField.invalid && passwordField.touched) {
+                    <p class="mt-2 text-xs text-[#E52B35]">
+                        Legalább 8 karakteres tesztjelszót adj meg!
+                    </p>
+                    }
+                </div>
+
+                @if (mode() === 'register') {
+                <div>
+                    <label for="auth-confirm" class="mb-2 block text-sm">
+                        Jelszó megerősítése
+                    </label>
+
+                    <input id="auth-confirm" name="confirmPassword" type="password"
+                        [(ngModel)]="formData.confirmPassword" required autocomplete="off" placeholder="Jelszó ismét"
+                        class="h-12 w-full rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm outline-none focus:border-[#E52B35]" />
+                </div>
+                }
+
+                @if (errorMessage()) {
+                <p role="alert" class="text-sm text-[#E52B35]">
+                    {{ errorMessage() }}
+                </p>
+                }
+
+                <button type="submit"
+                    class="mt-2 h-12 rounded-lg bg-[#E52B35] px-6 text-sm font-semibold text-white transition-colors hover:bg-red-700">
+                    Tovább a demóhoz →
+                </button>
+
+            </form>
+
+            <p class="mt-6 text-xs leading-relaxed text-[#A7A7A7]">
+                Demó felület. Az adatok nem kerülnek szerverre,
+                és nem történik valódi regisztráció vagy bejelentkezés.
+                Kizárólag kitalált tesztadatokat használj!
+            </p>
+        </div>
+
+        <a routerLink="/arak" class="mt-6 block text-center text-sm text-[#A7A7A7] hover:text-white">
+            ← Vissza a bérletekhez
+        </a>
+
+    </div>
+</main>
