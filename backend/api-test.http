@@ -2,7 +2,7 @@
 GET http://localhost:3000/api
 
 ### Egy tag összes kapcsolódó ID-ja
-GET http://localhost:3000/api/azonositok/2
+GET http://localhost:3000/api/azonositok/3
 
 ### tagok teszt
 GET http://localhost:3000/api/tagok
@@ -18,7 +18,7 @@ POST http://localhost:3000/api/tagok
 Content-Type: application/json
 
 {
-    "nev": "Végh Vencel",
+    "nev": "Aranyi Márk",
     "email": "teszt.elek@example.com",
     "jelszo": "teszt123",
     "kor": 25,
@@ -39,7 +39,7 @@ Content-Type: application/json
 }
 
 ### Tag törlése
-DELETE http://localhost:3000/api/tagok/2
+DELETE http://localhost:3000/api/tagok/3
 
 ### Új edző regisztrálása
 POST http://localhost:3000/api/edzok
@@ -76,7 +76,7 @@ Content-Type: application/json
 }
 
 ### Bérlet törlése
-DELETE http://localhost:3000/api/berletek/1
+DELETE http://localhost:3000/api/berletek/5
 
 ### Tagok bérleteinek lekérdezése
 GET http://localhost:3000/api/tagberletek
@@ -86,7 +86,7 @@ POST http://localhost:3000/api/tagberletek
 Content-Type: application/json
 
 {
-  "user_id": 2,
+  "user_id": 3,
   "berlet_id": 2,
   "kezdet": "2026-12-02"
 }
@@ -102,14 +102,14 @@ POST http://localhost:3000/api/orak
 Content-Type: application/json
 
 {
-    "user_id": 2,
+    "user_id": 3,
     "trainer_id": 1,
     "datum": "2026-12-10",
     "idopont": "10:00"
 }
 
 ### Foglalás lemondása
-DELETE http://localhost:3000/api/orak/4
+DELETE http://localhost:3000/api/orak/5
 
 ### Új gyakorlat létrehozása
 POST http://localhost:3000/api/exercises
@@ -137,15 +137,12 @@ Content-Type: application/json
 ### Gyakorlat törlése
 DELETE http://localhost:3000/api/exercises/4
 
-### Felhasználó edzéseinek lekérése
-GET http://localhost:3000/api/workouts/user/1
-
 ### Új edzés rögzítése
 POST http://localhost:3000/api/workouts
 Content-Type: application/json
 
 {
-    "user_id": 2,
+    "user_id": 3,
     "nev": "Mellizom edzés",
     "datum": "2026-12-10",
     "gyakorlatok": [
@@ -177,7 +174,7 @@ Content-Type: application/json
 }
 
 ### Edzés törlése
-DELETE http://localhost:3000/api/workouts/5
+DELETE http://localhost:3000/api/workouts/6
 
 ### Havi bérlet hozzárendelése
 POST http://localhost:3000/api/tagberletek
@@ -194,8 +191,8 @@ POST http://localhost:3000/api/fizetesek
 Content-Type: application/json
 
 {
-    "user_id": 2,
-    "user_berlet_id": 11,
+    "user_id": 3,
+    "user_berlet_id": 12,
     "osszeg": 15000,
     "fizetes_datuma": "2026-12-02",
     "fizetesi_mod": "keszpenz",
@@ -214,10 +211,10 @@ Content-Type: application/json
 }
 
 ### Fizetés törlése
-DELETE http://localhost:3000/api/fizetesek/7
+DELETE http://localhost:3000/api/fizetesek/8
 
 ### Tag edzéseinek lekérése
-GET http://localhost:3000/api/workouts/user/2
+GET http://localhost:3000/api/workouts/user/3
 
 ### Tag bérletének törlése
-DELETE http://localhost:3000/api/tagberletek/tag/2
+DELETE http://localhost:3000/api/tagberletek/tag/3
