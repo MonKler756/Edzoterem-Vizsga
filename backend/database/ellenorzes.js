@@ -56,6 +56,12 @@ rl.question('Add meg a tag ID-ját: ', (valasz) => {
     console.log('Fizetések:', fizetesek);
     console.log('Bérletek:', berletek);
 
+    const torles = db.prepare(
+        'DELETE FROM reservations WHERE id = ? AND user_id = ?'
+    ).run(5, userId);
+
+    console.log('Véglegesen törölt foglalások:', torles.changes);
+
     rl.close();
     db.close();
 });
