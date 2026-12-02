@@ -1,21 +1,30 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { HeaderComponent } from './header.component';
 
-describe('HeaderComponent', () => {
-  let component: HeaderComponent;
-  let fixture: ComponentFixture<HeaderComponent>;
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [HeaderComponent],
-    }).compileComponents();
+@Component({
+  selector: 'app-header',
+  imports: [RouterLink, RouterLinkActive],
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.css'
+})
+export class HeaderComponent {
+  menuOpen = signal(false);
 
-    fixture = TestBed.createComponent(HeaderComponent);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
+  navItems = [
+    { label: 'Bemutatkozás', path: '/bemutatkozas', ready: true },
+    { label: 'Árak', path: '/arak', ready: true },
+    { label: 'Edzőink', path: '/edzoink', ready: false },
+    { label: 'Galéria', path: '/galeria', ready: false },
+    { label: 'Házirend', path: '/hazirend', ready: false },
+    { label: 'Kapcsolat', path: '/kapcsolat', ready: true }
+  ];
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+  toggleMenu(): void {
+    this.menuOpen.update(value => !value);
+  }
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+}

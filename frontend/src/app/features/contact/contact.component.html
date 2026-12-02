@@ -1,1 +1,283 @@
-<p>contact works!</p>
+
+<main class="min-h-screen bg-[#080808] text-white">
+
+  <section class="px-5 pb-12 pt-20 md:px-10 lg:px-[72px]">
+    <div class="mx-auto max-w-[1296px]">
+
+      <div class="mb-6 flex items-center gap-2">
+        <span class="h-[2px] w-5 bg-madness-red"></span>
+        <p class="text-[11px] uppercase text-madness-muted">
+          Sport Madness / Kapcsolat
+        </p>
+      </div>
+
+      <h1
+        class="max-w-3xl font-['Montserrat'] text-4xl font-extrabold uppercase leading-[1.15] md:text-[48px]"
+      >
+        Vedd fel velünk a kapcsolatot
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-madness-muted">
+        Kérdésed van a bérletekkel, szolgáltatásokkal vagy
+        az edzőteremmel kapcsolatban? Keress minket bizalommal!
+      </p>
+
+    </div>
+  </section>
+
+  <section class="px-5 pb-20 md:px-10 lg:px-[72px]">
+
+    <div
+      class="mx-auto grid max-w-[1296px] grid-cols-1 gap-6 lg:grid-cols-2"
+    >
+
+      <div class="rounded-xl border border-[#303030] bg-[#151515] p-8 md:p-10">
+
+        <h2
+          class="font-['Montserrat'] text-2xl font-extrabold uppercase"
+        >
+          Elérhetőségeink
+        </h2>
+
+        <p class="mt-4 text-sm leading-[1.7] text-madness-muted">
+          Látogass el hozzánk személyesen, vagy keress meg
+          bennünket közösségi oldalainkon!
+        </p>
+
+        <div class="mt-10 border-b border-[#303030] pb-6">
+          <p class="mb-3 text-xs uppercase tracking-wider text-madness-red">
+            Címünk
+          </p>
+
+          <p class="text-lg font-semibold">
+            Sátoraljaújhely
+          </p>
+
+          <p class="mt-1 text-sm text-madness-muted">
+            3980 Várhegy utca 7.
+          </p>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=3980%20Satoraljaujhely%20Varhegy%20utca%207"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex text-sm font-medium text-madness-red hover:underline"
+          >
+            Megnyitás a térképen 
+          </a>
+        </div>
+
+        <div class="border-b border-[#303030] py-6">
+
+          <p class="mb-3 text-xs uppercase tracking-wider text-madness-red">
+            Nyitvatartás
+          </p>
+
+          <p class="text-lg font-semibold">
+            6:00–21:00
+          </p>
+
+        </div>
+
+        <div class="pt-6">
+
+          <p class="mb-4 text-xs uppercase tracking-wider text-madness-red">
+            Kövess minket
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+
+            <a
+              href="https://facebook.com/sportmadnesss"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg border border-[#303030] px-5 py-3 text-sm transition-colors hover:border-madness-red hover:text-madness-red"
+            >
+              Facebook ↗
+            </a>
+
+            <a
+              href="https://instagram.com/sport._.madness"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg border border-[#303030] px-5 py-3 text-sm transition-colors hover:border-madness-red hover:text-madness-red"
+            >
+              Instagram ↗
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="rounded-xl border border-[#303030] bg-[#151515] p-8 md:p-10">
+
+        <h2
+          class="font-['Montserrat'] text-2xl font-extrabold uppercase"
+        >
+          Írj nekünk!
+        </h2>
+
+        <p class="mt-4 text-sm leading-[1.7] text-madness-muted">
+          Töltsd ki az alábbi mezőket!
+        </p>
+
+        <form
+          #contactForm="ngForm"
+          (ngSubmit)="checkForm(contactForm)"
+          (input)="formChecked = false"
+          novalidate
+          class="mt-8 flex flex-col gap-6"
+        >
+
+          <div class="flex flex-col gap-2">
+
+            <label for="contact-name" class="text-sm font-medium">
+              Teljes név *
+            </label>
+
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              [(ngModel)]="contact.name"
+              #nameField="ngModel"
+              required
+              minlength="2"
+              autocomplete="name"
+              placeholder="Teljes neved"
+              class="h-12 w-full rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm text-white outline-none transition-colors placeholder:text-[#777777] focus:border-madness-red"
+            />
+
+            @if (nameField.invalid && nameField.touched) {
+              <p class="text-xs text-madness-red">
+                Legalább 2 karakteres nevet adj meg!
+              </p>
+            }
+
+          </div>
+
+          <div class="flex flex-col gap-2">
+
+            <label for="contact-email" class="text-sm font-medium">
+              E-mail-cím *
+            </label>
+
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              [(ngModel)]="contact.email"
+              #emailField="ngModel"
+              required
+              email
+              autocomplete="email"
+              placeholder="pelda@email.hu"
+              class="h-12 w-full rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm text-white outline-none transition-colors placeholder:text-[#777777] focus:border-madness-red"
+            />
+
+            @if (emailField.invalid && emailField.touched) {
+              <p class="text-xs text-madness-red">
+                Adj meg egy érvényes e-mail-címet!
+              </p>
+            }
+
+          </div>
+
+          <div class="flex flex-col gap-2">
+
+            <label for="contact-subject" class="text-sm font-medium">
+              Tárgy *
+            </label>
+
+            <select
+              id="contact-subject"
+              name="subject"
+              [(ngModel)]="contact.subject"
+              #subjectField="ngModel"
+              required
+              class="h-12 w-full rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm text-white outline-none focus:border-madness-red"
+            >
+              <option value="" disabled>
+                Válassz témát
+              </option>
+
+              <option value="Berletek">
+                Bérletek és árak
+              </option>
+
+              <option value="Edzes">
+                Edzéssel kapcsolatos kérdés
+              </option>
+
+              <option value="Szemelyi edzo">
+                Személyi edző
+              </option>
+
+              <option value="Egyeb">
+                Egyéb kérdés
+              </option>
+            </select>
+
+            @if (subjectField.invalid && subjectField.touched) {
+              <p class="text-xs text-madness-red">
+                Válassz egy témát!
+              </p>
+            }
+
+          </div>
+
+          <div class="flex flex-col gap-2">
+
+            <label for="contact-message" class="text-sm font-medium">
+              Üzenet *
+            </label>
+
+            <textarea
+              id="contact-message"
+              name="message"
+              [(ngModel)]="contact.message"
+              #messageField="ngModel"
+              required
+              minlength="10"
+              rows="6"
+              placeholder="Írd ide az üzeneted..."
+              class="w-full resize-y rounded-lg border border-[#303030] bg-[#101010] px-4 py-3 text-sm leading-relaxed text-white outline-none transition-colors placeholder:text-[#777777] focus:border-madness-red"
+            ></textarea>
+
+            @if (messageField.invalid && messageField.touched) {
+              <p class="text-xs text-madness-red">
+                Az üzenet legyen legalább 10 karakter hosszú!
+              </p>
+            }
+
+          </div>
+
+          <button
+            type="submit"
+            class="flex h-12 items-center justify-between gap-4 rounded-lg bg-madness-red px-6 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+          >
+            Adatok ellenőrzése    
+            <img src="/assets/icons/review-arrow-right.svg" alt="" aria-hidden="true" width="20" height="20"
+          class="transition-transform duration-200 group-hover:translate-x-1" />
+          </button>
+
+          @if (formChecked) {
+            <p
+              role="status"
+              class="rounded-lg border border-[#444444] bg-[#202020] p-4 text-sm leading-relaxed text-white"
+            >
+              Az űrlap adatai megfelelőek.
+              Az üzenet még nem lett elküldve,
+              mert a levélküldés nincs bekötve.
+            </p>
+          }
+
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>

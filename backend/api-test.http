@@ -1,0 +1,95 @@
+### edzoterem teszt
+GET http://localhost:3000/api
+
+### tagok teszt
+GET http://localhost:3000/api/tagok
+
+### edzok teszt
+GET http://localhost:3000/api/edzok
+
+### berletek 
+GET http://localhost:3000/api/berletek
+
+### Új tag regisztrálása
+POST http://localhost:3000/api/tagok
+Content-Type: application/json
+
+{
+    "nev": "Teszt Elek",
+    "email": "teszt.elek@example.com",
+    "jelszo": "teszt123",
+    "kor": 25,
+    "fogyatekossag": 0,
+    "kepessegi_szint": "kezdo"
+}
+
+### Tag adatainak módosítása
+PUT http://localhost:3000/api/tagok/6
+Content-Type: application/json
+
+{
+    "nev": "Teszt Elek",
+    "email": "teszt.elek@example.com",
+    "kor": 26,
+    "fogyatekossag": 0,
+    "kepessegi_szint": "halado"
+}
+
+### Tag törlése
+DELETE http://localhost:3000/api/tagok/6
+
+### Új edző regisztrálása
+POST http://localhost:3000/api/edzok
+Content-Type: application/json
+
+{
+  "nev": "Aaranyi Márk",
+  "email": "kovacs.peter@example.com",
+  "telefonszam": "+36301234567",
+  "specializacio": "Személyi edző"
+}
+
+### Edző törlése
+DELETE http://localhost:3000/api/edzok/2
+
+### Új bérlet létrehozása
+POST http://localhost:3000/api/berletek
+Content-Type: application/json
+
+{
+  "nev": "Éves bérlet",
+  "ar": 120000,
+  "idotartam": 365
+}
+
+### Bérlet módosítása
+PUT http://localhost:3000/api/berletek/3
+Content-Type: application/json
+
+{
+  "nev": "Éves bérlet",
+  "ar": 110000,
+  "idotartam": 365
+}
+
+### Bérlet törlése
+DELETE http://localhost:3000/api/berletek/1
+
+### Tagok bérleteinek lekérdezése
+GET http://localhost:3000/api/tagberletek
+
+### Bérlet hozzárendelése taghoz
+POST http://localhost:3000/api/tagberletek
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "berlet_id": 2,
+  "kezdet": "2026-01-04"
+}
+
+### Összes fizetés lekérdezése
+GET http://localhost:3000/api/fizetesek
+
+### órak lekerdezese
+GET http://localhost:3000/api/orak

@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  --color-madness-red: #e52b35;
+  --color-madness-black: #080808;
+  --color-madness-card: #151515;
+  --color-madness-border: #303030;
+  --color-madness-muted: #a7a7a7;
+}
