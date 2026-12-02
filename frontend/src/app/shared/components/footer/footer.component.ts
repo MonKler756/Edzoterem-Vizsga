@@ -28,11 +28,11 @@ export class FooterComponent {
     },
     {
       label: 'Edzőink',
-      path: null
+      path: '/edzoink'
     },
     {
       label: 'Galéria',
-      path: null
+      path: '/galeria'
     },
     {
       label: 'Házirend',

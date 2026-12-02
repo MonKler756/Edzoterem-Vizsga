@@ -1,0 +1,159 @@
+<main class="min-h-screen bg-[#080808] text-white">
+    <section class="px-5 pb-12 pt-20 md:px-10 lg:px-[72px]">
+
+        <div class="mx-auto max-w-[1296px]">
+
+            <div class="mb-6 flex items-center gap-2">
+                <span class="h-[2px] w-5 bg-madness-red"></span>
+
+                <p class="text-[11px] uppercase text-madness-muted">
+                    Sport Madness / Galéria
+                </p>
+            </div>
+
+            <h1 class="font-['Montserrat'] text-4xl font-extrabold uppercase leading-[1.15] md:text-[48px]">
+                Galéria
+            </h1>
+
+            <p class="mt-6 max-w-2xl text-base leading-relaxed text-madness-muted">
+                Tekints be a Sport Madness világába!
+                Fedezd fel edzőtermünket, gépeinket és
+                az edzéshez kialakított tereinket.
+            </p>
+
+        </div>
+
+    </section>
+    <section class="px-5 pb-20 md:px-10 lg:px-[72px]">
+
+        <div class="mx-auto max-w-[1296px]">
+            <div class="mb-10 flex flex-wrap items-center gap-3" aria-label="Galéria kategóriái">
+
+                @for (category of categories; track category.id) {
+
+                <button type="button" (click)="setFilter(category.id)"
+                    [attr.aria-pressed]="activeFilter() === category.id"
+                    class="rounded-lg border px-5 py-3 text-sm font-medium transition-colors" [class]="
+              activeFilter() === category.id
+                ? 'border-madness-red bg-madness-red text-white'
+                : 'border-[#303030] bg-[#151515] text-madness-muted hover:border-madness-red hover:text-white'
+            ">
+                    {{ category.label }}
+                </button>
+
+                }
+
+            </div>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+                @for (photo of visiblePhotos(); track photo.id) {
+
+                <button type="button" (click)="openPhoto(photo.id)" [attr.aria-label]="photo.title + ' kép megnyitása'"
+                    class="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#303030] bg-gradient-to-br from-[#303030] via-[#1C1C1C] to-[#101010] text-left transition-colors hover:border-madness-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-madness-red">
+                    <div class="absolute inset-0 flex items-center justify-center px-6 text-center">
+                        <span class="text-sm text-madness-muted">
+                            Fotó feltöltés alatt
+                        </span>
+                    </div>
+                    <img [src]="photo.image" [alt]="photo.title" (error)="onImageError($event)" loading="lazy"
+                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div
+                        class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-6 pb-6 pt-16">
+
+                        <span class="mb-2 block text-xs font-semibold uppercase tracking-wide text-madness-red">
+                            {{ photo.categoryLabel }}
+                        </span>
+
+                        <h2 class="font-['Montserrat'] text-xl font-bold uppercase text-white">
+                            {{ photo.title }}
+                        </h2>
+
+                    </div>
+
+                </button>
+
+                } @empty {
+
+                <div class="col-span-full rounded-xl border border-[#303030] bg-[#151515] p-10 text-center">
+                    <p class="text-sm text-madness-muted">
+                        Ebben a kategóriában még nincsenek képek.
+                    </p>
+                </div>
+
+                }
+
+            </div>
+            <div class="mt-14">
+
+                <a routerLink="/"
+                    class="inline-flex items-center gap-3 text-sm font-medium text-madness-red transition-colors hover:text-white">
+                    <span aria-hidden="true">←</span>
+                    Vissza a főoldalra
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+    @if (selectedPhoto(); as photo) {
+
+    <div class="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 px-4 py-8" (click)="closePhoto()">
+
+        <div role="dialog" aria-modal="true" [attr.aria-label]="photo.title"
+            class="relative flex w-full max-w-[1100px] flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#151515]"
+            (click)="$event.stopPropagation()">
+            <div class="flex items-center justify-between gap-4 border-b border-[#303030] px-5 py-4">
+
+                <div class="min-w-0">
+
+                    <p class="text-xs font-semibold uppercase text-madness-red">
+                        {{ photo.categoryLabel }}
+                    </p>
+
+                    <h2 class="mt-1 truncate font-['Montserrat'] text-lg font-bold uppercase">
+                        {{ photo.title }}
+                    </h2>
+
+                </div> 
+                <button type="button" (click)="closePhoto()" aria-label="Kép bezárása"
+                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#303030] text-2xl text-white transition-colors hover:border-madness-red">
+                    &times;
+                </button>
+
+            </div>
+            <div class="relative flex h-[65vh] max-h-[700px] min-h-[250px] items-center justify-center bg-[#101010]">
+
+                <p class="absolute inset-0 flex items-center justify-center text-sm text-madness-muted">
+                    Fotó feltöltés alatt
+                </p>
+
+                <img [src]="photo.image" [alt]="photo.title" (error)="onImageError($event)"
+                    class="relative z-10 h-full w-full object-contain" />
+                @if (visiblePhotos().length > 1) {
+
+                <button type="button" (click)="changePhoto(-1)" aria-label="Előző kép"
+                    class="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/70 text-2xl text-white transition-colors hover:bg-madness-red md:left-5">
+                    ←
+                </button>
+
+                <button type="button" (click)="changePhoto(1)" aria-label="Következő kép"
+                    class="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/70 text-2xl text-white transition-colors hover:bg-madness-red md:right-5">
+                    →
+                </button>
+                }
+            </div>
+            <div class="flex items-center justify-between gap-4 px-5 py-4">
+
+                <p class="text-xs text-madness-muted">
+                    Sport Madness galéria
+                </p>
+
+                <p class="text-xs text-madness-muted">
+                    ESC – bezárás
+                </p>
+            </div>
+        </div>
+    </div>
+    }
+</main>

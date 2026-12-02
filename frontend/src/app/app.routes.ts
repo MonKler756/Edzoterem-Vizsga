@@ -50,6 +50,12 @@ export const routes: Routes = [
         .then(m => m.TrainersComponent)
   },
   {
+    path: 'galeria',
+    loadComponent: () =>
+      import('./features/gallery/gallery')
+        .then(m => m.GalleryComponent)
+  },
+  {
     path: '**',
     redirectTo: ''
   }
