@@ -238,74 +238,130 @@
     </div>
   </section>
 
-  <section aria-labelledby="trainers-title" class="bg-[#101010] px-5 py-20 text-white md:px-10 lg:px-[72px]">
-    <div class="mx-auto max-w-[1296px]">
+<section
+  id="edzoink"
+  class="w-full bg-[#101010] px-5 py-20 text-white md:px-10 lg:px-[72px]"
+>
+  <div class="mx-auto w-full max-w-[1296px]">
 
-      <div class="flex flex-col items-start gap-4">
+    <div class="mb-8 w-full">
 
-        <div class="flex items-center gap-2">
-          <span class="h-[2px] w-5 bg-madness-red" aria-hidden="true"></span>
+      <div class="mb-4 flex items-center gap-2">
+        <span
+          class="h-[2px] w-5 bg-madness-red"
+        ></span>
 
-          <p class="text-[11px] uppercase text-madness-muted">
-            Együtt könnyebb
-          </p>
-        </div>
-
-        <h2 id="trainers-title"
-          class="font-['Montserrat'] text-3xl font-extrabold uppercase leading-[1.15] sm:text-[40px]">
-          Személyi edzőink
-        </h2>
-
-        <p class="text-sm leading-[1.65] text-madness-muted">
-          Ismerd meg személyi edzőinket, akik szakértelmükkel
-          és tapasztalatukkal segítenek elérni a céljaidat.
+        <p class="text-[11px] uppercase text-madness-muted">
+          Együtt könnyebb
         </p>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <h2
+        class="font-['Montserrat'] text-3xl font-extrabold uppercase leading-[1.15] md:text-[40px]"
+      >
+        Személyi edzőink
+      </h2>
 
-        @for (trainer of trainers; track trainer.id) {
+      <p class="mt-4 text-sm leading-[1.65] text-madness-muted">
+        Ismerd meg személyi edzőinket, akik szakértelmükkel
+        és tapasztalatukkal segítenek elérni a céljaidat.
+      </p>
 
-        <article class="overflow-hidden rounded-xl bg-[#151515]">
+    </div>
+    @if (trainersLoading()) {
 
-          <div class="relative h-[296px] overflow-hidden bg-linear-to-b from-[#333333] to-[#171717]">
+      <p class="py-10 text-sm text-madness-muted">
+        Edzők betöltése...
+      </p>
 
-            <div aria-hidden="true"
-              class="absolute left-4 top-8 font-['Montserrat'] text-2xl font-black leading-tight text-white/[0.04]">
-              SPORT<br>
-              MADNESS
+    } @else if (trainersError()) {
+      <div class="rounded-xl border border-[#303030] p-6">
+
+        <p class="text-sm text-madness-muted">
+          {{ trainersError() }}
+        </p>
+
+        <button
+          type="button"
+          (click)="loadTrainers()"
+          class="mt-4 rounded-lg bg-madness-red px-5 py-3 text-sm text-white"
+        >
+          Újrapróbálkozás
+        </button>
+
+      </div>
+
+    } @else if (trainers().length === 0) {
+      <p class="py-10 text-sm text-madness-muted">
+        Jelenleg nincs megjeleníthető edző.
+      </p>
+
+    } @else {
+      <div
+        class="grid w-full min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4"
+      >
+
+        @for (trainer of trainers(); track trainer.id) {
+          <article
+            class="flex w-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#151515]"
+          >
+            <div
+              class="relative h-[296px] w-full shrink-0 overflow-hidden bg-gradient-to-br from-[#333333] to-[#171717]"
+            >
+
+              <img
+                [src]="trainer.image"
+                [alt]="trainer.lastName + ' ' + trainer.firstName + ' portréja'"
+                (error)="onTrainerImageError($event)"
+                loading="lazy"
+                class="h-full w-full object-cover object-top"
+              />
+
+            </div>
+            <div
+              class="flex min-h-[201px] w-full flex-1 flex-col p-6"
+            >
+
+              <h3
+                class="break-words font-['Montserrat'] text-[26px] font-extrabold uppercase leading-[1.1]"
+              >
+                <span class="block">
+                  {{ trainer.lastName }}
+                </span>
+
+                <span class="block">
+                  {{ trainer.firstName }}
+                </span>
+              </h3>
+
+              <p
+                class="mt-4 text-xs leading-relaxed text-madness-muted"
+              >
+                {{ trainer.description }}
+              </p>
+
+              <button
+                type="button"
+                disabled
+                title="Edzői profiloldalak hamarosan"
+                class="mt-auto self-start rounded-lg border border-[#303030] px-6 py-3 text-sm text-white opacity-50"
+              >
+                Tovább ↗
+              </button>
+
             </div>
 
-            <img [src]="trainer.image" [alt]="trainer.lastName + ' ' + trainer.firstName + ' portréja'" loading="lazy"
-              class="absolute inset-x-2 bottom-0 h-[288px] w-[calc(100%-16px)] object-contain object-bottom" />
-          </div>
-
-          <div class="flex flex-col items-start gap-4 p-6">
-
-            <h3 class="font-['Montserrat'] text-[26px] font-extrabold uppercase leading-[1.1]">
-              <span class="block">{{ trainer.lastName }}</span>
-              <span class="block">{{ trainer.firstName }}</span>
-            </h3>
-
-            <p class="text-xs text-madness-muted">
-              {{ trainer.description }}
-            </p>
-
-            <button type="button" disabled title="A részletes edzőprofilok még fejlesztés alatt állnak"
-              class="inline-flex h-12 items-center gap-4 rounded-lg border border-[#303030] px-6 text-sm text-white disabled:cursor-not-allowed">
-              Tovább
-
-              <img src="/assets/icons/arrow-up-right.svg" alt="" aria-hidden="true" width="20" height="20" />
-            </button>
-          </div>
-
-        </article>
+          </article>
 
         }
 
       </div>
-    </div>
-  </section>
+
+    }
+
+  </div>
+</section>
+
 
 <section
   aria-labelledby="reviews-title"
