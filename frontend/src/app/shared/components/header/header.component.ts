@@ -1,5 +1,6 @@
 
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { DemoSessionService } from '../../services/demo-session.service';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
@@ -10,6 +11,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
+
+  readonly session = inject(DemoSessionService);
 
   menuOpen = signal(false);
 

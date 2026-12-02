@@ -1,0 +1,292 @@
+
+<main class="min-h-screen bg-[#080808] px-5 py-16 text-white md:px-10 lg:px-[72px]">
+
+  <div class="mx-auto max-w-[1296px]">
+
+    @if (session.displayName(); as userName) {
+
+      <div class="mb-10">
+
+        <div class="mb-5 flex items-center gap-2">
+          <span class="h-[2px] w-5 bg-madness-red"></span>
+          <p class="text-[11px] uppercase text-[#A7A7A7]">
+            Sport Madness / Profil
+          </p>
+        </div>
+
+        <h1 class="font-['Montserrat'] text-3xl font-extrabold uppercase md:text-5xl">
+          Profilom
+        </h1>
+
+        <p class="mt-4 text-sm text-[#A7A7A7]">
+          Üdv újra, {{ userName }}!
+        </p>
+
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+        <section class="rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8">
+
+          <h2 class="font-['Montserrat'] text-xl font-extrabold uppercase">
+            Személyes adatok
+          </h2>
+
+          <div class="mt-8 flex items-center gap-4">
+
+            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-madness-red text-2xl font-bold">
+              {{ userName.charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-lg font-semibold">
+                {{ userName }}
+              </p>
+
+              <p class="text-xs text-[#A7A7A7]">
+                Demó felhasználó
+              </p>
+            </div>
+
+          </div>
+
+          <div class="mt-8 border-t border-[#303030] pt-6">
+
+            <p class="text-xs uppercase text-madness-red">
+              E-mail-cím
+            </p>
+
+            <p class="mt-2 break-all text-sm">
+              {{ session.email() || 'Nincs megadva' }}
+            </p>
+
+          </div>
+
+          <button
+            type="button"
+            (click)="logout()"
+            class="mt-8 rounded-lg border border-[#303030] px-5 py-3 text-sm transition-colors hover:border-madness-red hover:text-madness-red"
+          >
+            Kijelentkezés
+          </button>
+
+        </section>
+
+        <section class="rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8">
+
+          <h2 class="font-['Montserrat'] text-xl font-extrabold uppercase">
+            Aktív bérleteim
+          </h2>
+
+          <p class="mt-4 text-sm leading-relaxed text-[#A7A7A7]">
+            Itt jelennek majd meg a megvásárolt bérleteid
+            és azok lejárati dátumai.
+          </p>
+
+          @if (activeMemberships().length > 0) {
+
+            <div class="mt-8 flex flex-col gap-4">
+
+              @for (membership of activeMemberships(); track membership.id) {
+
+                <article class="rounded-lg border border-[#303030] bg-[#101010] p-5">
+
+                  <div class="flex items-start justify-between gap-3">
+
+                    <h3 class="font-semibold">
+                      {{ membership.name }}
+                    </h3>
+
+                    <span class="rounded-full bg-[#1F3B2A] px-3 py-1 text-xs text-green-400">
+                      {{ membership.status }}
+                    </span>
+
+                  </div>
+
+                  <div class="mt-5 space-y-2 text-sm text-[#A7A7A7]">
+                    <p>Kezdete: {{ membership.startDate }}</p>
+                    <p>Lejárat: {{ membership.expiryDate }}</p>
+                  </div>
+
+                </article>
+
+              }
+
+            </div>
+
+          } @else {
+
+            <div class="mt-8 rounded-lg border border-dashed border-[#404040] p-6 text-center">
+
+              <p class="text-sm text-[#A7A7A7]">
+                Jelenleg nincs megjeleníthető aktív bérleted.
+              </p>
+
+              <p class="mt-2 text-xs text-[#777777]">
+                A demó vásárlás nem aktivál valódi bérletet.
+              </p>
+
+              <a
+                routerLink="/arak"
+                class="mt-6 inline-flex rounded-lg bg-madness-red px-5 py-3 text-sm font-semibold text-white hover:bg-red-700"
+              >
+                Bérletek megtekintése →
+              </a>
+
+            </div>
+
+          }
+
+        </section>
+
+        <section class="rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8">
+
+          <h2 class="font-['Montserrat'] text-xl font-extrabold uppercase">
+            Jelszóváltoztatás
+          </h2>
+
+          <p class="mt-4 text-sm leading-relaxed text-[#A7A7A7]">
+            Itt a jelszóváltoztatási űrlap működését
+            tudod kipróbálni. Kizárólag kitalált tesztjelszót használj!
+          </p>
+
+          <form
+            #passwordForm="ngForm"
+            (ngSubmit)="checkPassword(passwordForm)"
+            class="mt-8 flex flex-col gap-5"
+            novalidate
+          >
+
+            <div class="flex flex-col gap-2">
+
+              <label for="new-password" class="text-sm">
+                Új tesztjelszó
+              </label>
+
+              <input
+                id="new-password"
+                type="password"
+                name="newPassword"
+                [(ngModel)]="passwordData.newPassword"
+                #newPasswordField="ngModel"
+                required
+                minlength="8"
+                autocomplete="off"
+                placeholder="Legalább 8 karakter"
+                class="h-12 rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm outline-none focus:border-madness-red"
+              />
+
+              @if (newPasswordField.invalid && newPasswordField.touched) {
+                <p class="text-xs text-madness-red">
+                  Legalább 8 karakter szükséges.
+                </p>
+              }
+
+            </div>
+
+            <div class="flex flex-col gap-2">
+
+              <label for="confirm-password" class="text-sm">
+                Új tesztjelszó megerősítése
+              </label>
+
+              <input
+                id="confirm-password"
+                type="password"
+                name="confirmPassword"
+                [(ngModel)]="passwordData.confirmPassword"
+                #confirmField="ngModel"
+                required
+                autocomplete="off"
+                placeholder="Jelszó ismét"
+                class="h-12 rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm outline-none focus:border-madness-red"
+              />
+
+              @if (confirmField.invalid && confirmField.touched) {
+                <p class="text-xs text-madness-red">
+                  Erősítsd meg a tesztjelszót!
+                </p>
+              }
+
+            </div>
+
+            @if (passwordError()) {
+              <p role="alert" class="text-sm text-madness-red">
+                {{ passwordError() }}
+              </p>
+            }
+
+            @if (passwordMessage()) {
+              <p role="status" class="rounded-lg bg-[#202020] p-4 text-sm text-white">
+                {{ passwordMessage() }}
+              </p>
+            }
+
+            <button
+              type="submit"
+              class="h-12 rounded-lg bg-madness-red px-5 text-sm font-semibold text-white hover:bg-red-700"
+            >
+              Tesztadatok ellenőrzése
+            </button>
+
+          </form>
+
+        </section>
+
+        <section class="rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8">
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+
+            <h2 class="font-['Montserrat'] text-xl font-extrabold uppercase">
+              Foglalásaim
+            </h2>
+
+            <span class="rounded-full border border-[#404040] px-3 py-1 text-xs text-[#A7A7A7]">
+              Hamarosan
+            </span>
+
+          </div>
+
+          <p class="mt-6 text-sm leading-relaxed text-[#A7A7A7]">
+            A későbbiekben itt követheted majd a személyi
+            edzőkhöz lefoglalt időpontjaidat.
+          </p>
+
+          <div class="mt-8 rounded-lg border border-dashed border-[#404040] p-6 text-center">
+
+            <p class="text-sm text-[#A7A7A7]">
+              Az időpontfoglalás funkció még fejlesztés alatt áll.
+            </p>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    } @else {
+
+      <div class="mx-auto max-w-lg rounded-xl border border-[#303030] bg-[#151515] p-8 text-center">
+
+        <h1 class="text-2xl font-extrabold uppercase">
+          Profilom
+        </h1>
+
+        <p class="mt-4 text-sm text-[#A7A7A7]">
+          A profiloldal megtekintéséhez előbb lépj be
+          a demó felületre.
+        </p>
+
+        <a
+          routerLink="/belepes"
+          class="mt-8 inline-flex rounded-lg bg-madness-red px-6 py-3 text-sm font-semibold text-white"
+        >
+          Bejelentkezés
+        </a>
+
+      </div>
+
+    }
+
+  </div>
+</main>
