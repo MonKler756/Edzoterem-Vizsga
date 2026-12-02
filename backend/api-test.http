@@ -1,6 +1,9 @@
 ### edzoterem teszt
 GET http://localhost:3000/api
 
+### Egy tag összes kapcsolódó ID-ja
+GET http://localhost:3000/api/azonositok/2
+
 ### tagok teszt
 GET http://localhost:3000/api/tagok
 
@@ -15,7 +18,7 @@ POST http://localhost:3000/api/tagok
 Content-Type: application/json
 
 {
-    "nev": "Teszt Elek",
+    "nev": "Végh Vencel",
     "email": "teszt.elek@example.com",
     "jelszo": "teszt123",
     "kor": 25,
@@ -36,7 +39,7 @@ Content-Type: application/json
 }
 
 ### Tag törlése
-DELETE http://localhost:3000/api/tagok/6
+DELETE http://localhost:3000/api/tagok/2
 
 ### Új edző regisztrálása
 POST http://localhost:3000/api/edzok
@@ -83,9 +86,9 @@ POST http://localhost:3000/api/tagberletek
 Content-Type: application/json
 
 {
-  "user_id": 1,
+  "user_id": 2,
   "berlet_id": 2,
-  "kezdet": "2026-01-04"
+  "kezdet": "2026-12-02"
 }
 
 ### Összes fizetés lekérdezése
@@ -93,3 +96,128 @@ GET http://localhost:3000/api/fizetesek
 
 ### órak lekerdezese
 GET http://localhost:3000/api/orak
+
+### Új órarögzítés
+POST http://localhost:3000/api/orak
+Content-Type: application/json
+
+{
+    "user_id": 2,
+    "trainer_id": 1,
+    "datum": "2026-12-10",
+    "idopont": "10:00"
+}
+
+### Foglalás lemondása
+DELETE http://localhost:3000/api/orak/4
+
+### Új gyakorlat létrehozása
+POST http://localhost:3000/api/exercises
+Content-Type: application/json
+
+{
+    "nev": "Guggolás",
+    "izomcsoport": "Láb",
+    "leiras": "Alsótest erősítésére szolgáló alapgyakorlat."
+}
+
+### Egy gyakorlat lekérése
+GET http://localhost:3000/api/exercises/4
+
+### Gyakorlat módosítása
+PUT http://localhost:3000/api/exercises/4
+Content-Type: application/json
+
+{
+    "nev": "Guggolás súllyal",
+    "izomcsoport": "Láb és farizom",
+    "leiras": "Láb- és farizom erősítésére szolgáló összetett gyakorlat."
+}
+
+### Gyakorlat törlése
+DELETE http://localhost:3000/api/exercises/4
+
+### Felhasználó edzéseinek lekérése
+GET http://localhost:3000/api/workouts/user/1
+
+### Új edzés rögzítése
+POST http://localhost:3000/api/workouts
+Content-Type: application/json
+
+{
+    "user_id": 2,
+    "nev": "Mellizom edzés",
+    "datum": "2026-12-10",
+    "gyakorlatok": [
+        {
+            "exercise_id": 1,
+            "sorozat": 4,
+            "ismetles": 12,
+            "suly": 40
+        }
+    ]
+}
+
+### Edzés módosítása
+PUT http://localhost:3000/api/workouts/3
+Content-Type: application/json
+
+{
+    "user_id": 7,
+    "nev": "Teljes felsőtest edzés",
+    "datum": "2026-12-11",
+    "gyakorlatok": [
+        {
+            "exercise_id": 1,
+            "sorozat": 3,
+            "ismetles": 15,
+            "suly": 45
+        }
+    ]
+}
+
+### Edzés törlése
+DELETE http://localhost:3000/api/workouts/5
+
+### Havi bérlet hozzárendelése
+POST http://localhost:3000/api/tagberletek
+Content-Type: application/json
+
+{
+    "user_id": 8,
+    "berlet_id": 2,
+    "kezdet": "2026-12-02"
+}
+
+### Fizetés létrehozása
+POST http://localhost:3000/api/fizetesek
+Content-Type: application/json
+
+{
+    "user_id": 2,
+    "user_berlet_id": 11,
+    "osszeg": 15000,
+    "fizetes_datuma": "2026-12-02",
+    "fizetesi_mod": "keszpenz",
+    "statusz": "sikeres"
+}
+
+### Fizetés módosítása
+PUT http://localhost:3000/api/fizetesek/3
+Content-Type: application/json
+
+{
+    "osszeg": 11000,
+    "fizetes_datuma": "2026-12-02",
+    "fizetesi_mod": "bankkartya",
+    "statusz": "sikeres"
+}
+
+### Fizetés törlése
+DELETE http://localhost:3000/api/fizetesek/7
+
+### Tag edzéseinek lekérése
+GET http://localhost:3000/api/workouts/user/2
+
+### Tag bérletének törlése
+DELETE http://localhost:3000/api/tagberletek/tag/2
