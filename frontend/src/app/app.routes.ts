@@ -44,6 +44,12 @@ export const routes: Routes = [
         .then(m => m.ProfileComponent)
   },
   {
+    path: 'edzoink',
+    loadComponent: () =>
+      import('./features/trainers/trainers')
+        .then(m => m.TrainersComponent)
+  },
+  {
     path: '**',
     redirectTo: ''
   }

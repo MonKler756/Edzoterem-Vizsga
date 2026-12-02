@@ -1,3 +1,4 @@
+
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
@@ -6,8 +7,9 @@ interface BackendTrainer {
   id: number;
   nev: string;
   email?: string | null;
-  telefonszam?: string | null;
+  telefonszam?: string | number | null;
   specializacio?: string | null;
+  leiras?: string | null;
 }
 
 export interface TrainerCard {
@@ -16,6 +18,10 @@ export interface TrainerCard {
   lastName: string;
   image: string;
   description: string;
+  bio: string | null;
+  email: string | null;
+  phone: string | null;
+  phoneHref: string | null;
 }
 
 @Injectable({
@@ -33,16 +39,10 @@ export class TrainersService {
     const fileName = name
       .trim()
       .toLowerCase()
-
-      .replace(/á/g, 'a')
-      .replace(/é/g, 'e')
-      .replace(/í/g, 'i')
-      .replace(/ó|ö|ő/g, 'o')
-      .replace(/ú|ü|ű/g, 'u')
-
-      .replace(/\s+/g, '-')
-
-      .replace(/[^a-z0-9-]/g, '');
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
 
     return `/assets/images/trainers/${fileName}-edzo.jpg`;
   }
@@ -55,18 +55,38 @@ export class TrainersService {
         map(edzok =>
           edzok.map(edzo => {
 
-            const nameParts = edzo.nev.trim().split(/\s+/);
+            const fullName = edzo.nev.trim();
+            const nameParts = fullName.split(/\s+/);
 
             const lastName = nameParts.shift() ?? '';
             const firstName = nameParts.join(' ');
+
+            const email =
+              edzo.email?.trim() || null;
+
+            const phone = edzo.telefonszam != null
+              ? String(edzo.telefonszam).trim()
+              : null;
 
             return {
               id: edzo.id,
               firstName,
               lastName,
-              image: this.getTrainerImage(edzo.nev),
+
+              image: this.getTrainerImage(fullName),
+
               description:
-                edzo.specializacio?.trim() || 'Személyi edző'
+                edzo.specializacio?.trim() ||
+                'Személyi edző',
+
+              bio: edzo.leiras?.trim() || null,
+
+              email,
+              phone,
+
+              phoneHref: phone
+                ? 'tel:' + phone.replace(/[^\d+]/g, '')
+                : null
             };
 
           })

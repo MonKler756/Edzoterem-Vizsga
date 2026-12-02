@@ -41,15 +41,15 @@ export class HomeComponent implements OnInit {
   readonly trainersLoading = signal(true);
 
   onTrainerImageError(event: Event): void {
-  const img = event.target as HTMLImageElement;
+    const img = event.target as HTMLImageElement;
 
-  const fallbackImage =
-    '/assets/images/trainers/default-edzo.jpg';
+    const fallbackImage =
+      '/assets/images/trainers/default-edzo.jpg';
 
-  if (!img.src.endsWith(fallbackImage)) {
-    img.src = fallbackImage;
+    if (!img.src.endsWith(fallbackImage)) {
+      img.src = fallbackImage;
+    }
   }
-}
   readonly trainersError = signal('');
 
   ngOnInit(): void {
@@ -137,7 +137,6 @@ export class HomeComponent implements OnInit {
     this.activeReview.update(
       index => (index + 1) % this.reviews.length
     );
-
   }
 
   previousReview(): void {
@@ -147,7 +146,5 @@ export class HomeComponent implements OnInit {
         (index - 1 + this.reviews.length) %
         this.reviews.length
     );
-
   }
-
 }

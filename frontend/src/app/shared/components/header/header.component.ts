@@ -19,7 +19,7 @@ export class HeaderComponent {
   navItems = [
     { label: 'Bemutatkozás', path: '/bemutatkozas', ready: true },
     { label: 'Árak', path: '/arak', ready: true },
-    { label: 'Edzőink', path: '/edzoink', ready: false },
+    { label: 'Edzőink', path: '/edzoink', ready: true },
     { label: 'Galéria', path: '/galeria', ready: false },
     { label: 'Házirend', path: '/hazirend', ready: false },
     { label: 'Kapcsolat', path: '/kapcsolat', ready: true }

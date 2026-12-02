@@ -104,8 +104,13 @@
           Szakértő segítség a céljaidhoz.
         </p>
 
-        <span class="inline-flex items-center gap-1 self-start text-sm text-[#e52b35]" title="Edzőink oldal hamarosan">
-          Tovább <span aria-hidden="true">↗</span>
+        <span class="inline-flex items-center gap-1 self-start text-sm text-[#e52b35]" title="Edzőink oldal">
+          <a
+          routerLink="/edzoink"
+          class="mt-auto self-start rounded-lg border border-[#303030] px-6 py-3 text-sm text-white transition-colors hover:border-madness-red hover:bg-madness-red"
+        >
+          Tovább ↗
+        </a>
         </span>
       </article>
 
@@ -342,7 +347,6 @@
 
               <button
                 type="button"
-                disabled
                 title="Edzői profiloldalak hamarosan"
                 class="mt-auto self-start rounded-lg border border-[#303030] px-6 py-3 text-sm text-white opacity-50"
               >
