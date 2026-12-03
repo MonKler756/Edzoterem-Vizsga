@@ -65,3 +65,28 @@ router.post(
     }
   }
 );
+// GET /api/auth/profil - a bejelentkezett felhasználó adatai
+router.get('/profil', verifyToken, async (req, res, next) => {
+  try {
+    const felhasznalo = await get(
+      'SELECT id, nev, email, szerepkor FROM felhasznalok WHERE id = ?',
+      [req.user.id]
+      );
+    if (!felhasznalo) return res.status(404).json({ error: 'Felhasználó nem található' });
+    res.json(felhasznalo);
+  } catch (hiba) {
+    next(hiba);
+  }
+});
+// PUT /api/auth/profil - saját profil szerkesztése (név, jelszó)
+router.put(
+  '/profil',
+  verifyToken,
+  validate({ nev: '?string', jelszo: '?string' }),
+  async (req, res, next) => {
+    try {
+      const { nev, jelszo } = req.body;
+
+      if (nev) {
+        await run('UPDATE felhasznalok SET nev = ? WHERE id = ?', [nev, req.user.id]);
+      }
