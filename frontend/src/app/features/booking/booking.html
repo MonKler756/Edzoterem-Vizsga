@@ -1,0 +1,437 @@
+<main class="min-h-screen bg-[#080808] text-white">
+
+    <section class="px-5 pb-12 pt-20 md:px-10 lg:px-[72px]">
+
+        <div class="mx-auto max-w-[1296px]">
+
+            <div class="mb-6 flex items-center gap-2">
+                <span class="h-[2px] w-5 bg-madness-red"></span>
+
+                <p class="text-[11px] uppercase text-madness-muted">
+                    Sport Madness / Időpontfoglalás
+                </p>
+            </div>
+
+            <h1 class="font-['Montserrat'] text-4xl font-extrabold uppercase leading-[1.15] md:text-[48px]">
+                Edzői időpontfoglalás
+            </h1>
+
+            <p class="mt-6 max-w-2xl text-base leading-relaxed text-madness-muted">
+                Válaszd ki személyi edződet, az edzés napját,
+                időtartamát és a kívánt kezdési időpontot.
+            </p>
+
+        </div>
+
+    </section>
+    <section class="px-5 pb-20 md:px-10 lg:px-[72px]">
+
+        <div class="mx-auto max-w-[1296px]">
+
+            @if (loading()) {
+
+            <div class="rounded-xl border border-[#303030] bg-[#151515] p-8">
+                <p role="status" class="text-sm text-madness-muted">
+                    Edzők betöltése...
+                </p>
+            </div>
+
+            } @else if (errorMessage()) {
+
+            <div class="rounded-xl border border-[#303030] bg-[#151515] p-8">
+
+                <p role="alert" class="text-sm text-madness-muted">
+                    {{ errorMessage() }}
+                </p>
+
+                <button type="button" (click)="loadTrainers()"
+                    class="mt-5 rounded-lg bg-madness-red px-6 py-3 text-sm font-semibold text-white">
+                    Újrapróbálkozás
+                </button>
+
+            </div>
+
+            } @else if (trainers().length === 0) {
+
+            <div class="rounded-xl border border-[#303030] bg-[#151515] p-8">
+                <p class="text-sm text-madness-muted">
+                    Jelenleg nincs megjeleníthető edző.
+                </p>
+            </div>
+
+            } @else {
+
+            <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+
+                <div class="min-w-0 rounded-xl border border-[#303030] bg-[#151515] p-5 sm:p-8 lg:col-span-2">
+
+                    <h2 class="font-['Montserrat'] text-2xl font-extrabold uppercase">
+                        Időpont kiválasztása
+                    </h2>
+
+                    <p class="mt-3 text-sm leading-relaxed text-madness-muted">
+                        Állítsd össze a kívánt edzésidőpontodat!
+                    </p>
+
+                    <div class="mt-9">
+
+                        <label for="booking-trainer" class="mb-3 block text-sm font-semibold">
+                            1. Személyi edző
+                        </label>
+
+                        <select id="booking-trainer" name="trainer" [ngModel]="selectedTrainerId()"
+                            (ngModelChange)="onTrainerChange($event)" [ngModelOptions]="{ standalone: true }"
+                            class="h-12 w-full rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm text-white outline-none focus:border-madness-red">
+
+                            <option [ngValue]="null">
+                                Válassz edzőt
+                            </option>
+
+                            @for (trainer of trainers(); track trainer.id) {
+
+                            <option [ngValue]="trainer.id">
+                                {{ trainer.lastName }}
+                                {{ trainer.firstName }}
+                            </option>
+
+                            }
+
+                        </select>
+
+                        @if (
+                        selectedTrainerId() !== null &&
+                        selectedTrainer() === null
+                        ) {
+
+                        <p class="mt-2 text-xs text-madness-red">
+                            A kiválasztott edző nem érhető el.
+                            Válassz másikat!
+                        </p>
+
+                        }
+
+                    </div>
+                    <div class="mt-10">
+
+                        <h3 class="mb-4 text-sm font-semibold">
+                            2. Edzés napja
+                        </h3>
+                        <div class="mb-4 flex items-center justify-between gap-3">
+
+                            <h4 class="text-sm font-medium text-white">
+                                {{ weekLabel() }}
+                            </h4>
+
+                            <div class="flex items-center gap-2">
+
+                                <button type="button" (click)="changeWeek(-1)" [disabled]="!canGoPreviousWeek()"
+                                    aria-label="Előző hét"
+                                    class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] bg-[#101010] text-lg transition-colors hover:border-madness-red disabled:cursor-not-allowed disabled:opacity-30">
+                                    ←
+                                </button>
+
+                                <button type="button" (click)="changeWeek(1)" aria-label="Következő hét"
+                                    class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#303030] bg-[#101010] text-lg transition-colors hover:border-madness-red">
+                                    →
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-1.5 sm:gap-2">
+
+                            @for (day of weekDays(); track day.iso) {
+
+                            <button type="button" (click)="selectDate(day.iso)" [disabled]="day.isPast"
+                                [attr.aria-pressed]="selectedDate() === day.iso" [attr.aria-label]="day.iso"
+                                class="flex min-h-[78px] min-w-0 flex-col items-center justify-center gap-2 rounded-lg border text-white transition-colors disabled:cursor-not-allowed disabled:opacity-25 sm:min-h-[92px]"
+                                [class]="
+                      selectedDate() === day.iso
+                        ? 'border-madness-red bg-madness-red'
+                        : 'border-[#303030] bg-[#101010] hover:border-madness-red'
+                    ">
+
+                                <span class="text-[10px] capitalize sm:text-xs">
+                                    {{ day.weekday }}
+                                </span>
+
+                                <span class="text-base font-bold sm:text-xl">
+                                    {{ day.dayNumber }}
+                                </span>
+
+                                @if (day.isToday) {
+
+                                <span class="text-[9px]">
+                                    Ma
+                                </span>
+
+                                }
+
+                            </button>
+
+                            }
+
+                        </div>
+
+                        @if (selectedDate()) {
+
+                        <p class="mt-4 text-xs text-madness-muted">
+                            Kiválasztott nap:
+                            <span class="font-semibold text-white">
+                                {{ selectedDateLabel() }}
+                            </span>
+                        </p>
+
+                        }
+
+                    </div>
+                    <div class="mt-10">
+
+                        <h3 class="mb-4 text-sm font-semibold">
+                            3. Edzés időtartama
+                        </h3>
+
+                        <div class="grid grid-cols-3 gap-3">
+
+                            @for (duration of durationOptions; track duration) {
+
+                            <button type="button" (click)="selectDuration(duration)"
+                                [attr.aria-pressed]="selectedDuration() === duration"
+                                class="min-h-12 rounded-lg border px-2 py-3 text-sm font-semibold transition-colors"
+                                [class]="
+                      selectedDuration() === duration
+                        ? 'border-madness-red bg-madness-red text-white'
+                        : 'border-[#303030] bg-[#101010] text-white hover:border-madness-red'
+                    ">
+                                {{ duration }} perc
+                            </button>
+
+                            }
+
+                        </div>
+
+                    </div>
+                    <div class="mt-10">
+
+                        <h3 class="mb-3 text-sm font-semibold">
+                            4. Kezdési időpont
+                        </h3>
+
+                        <p class="mb-5 text-xs leading-relaxed text-madness-muted">
+                            A választható időpontokat a 06:00–21:00 közötti
+                            nyitvatartás és a kiválasztott időtartam alapján
+                            jelenítjük meg, 30 perces kezdési lépésekkel.
+                        </p>
+
+                        @if (!selectedDate()) {
+
+                        <div class="rounded-lg border border-dashed border-[#404040] bg-[#101010] p-7 text-center">
+                            <p class="text-sm text-madness-muted">
+                                Először válassz egy napot a naptárból!
+                            </p>
+                        </div>
+
+                        } @else if (timeSlots().length === 0) {
+
+                        <div class="rounded-lg border border-[#303030] bg-[#101010] p-7 text-center">
+                            <p class="text-sm text-madness-muted">
+                                A választott napra már nincs későbbi
+                                tervezhető kezdési időpont.
+                                Válassz másik napot!
+                            </p>
+                        </div>
+
+                        } @else {
+
+                        <div class="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
+
+                            @for (time of timeSlots(); track time) {
+
+                            <button type="button" (click)="selectTime(time)"
+                                [attr.aria-pressed]="selectedTime() === time"
+                                class="min-h-12 rounded-lg border px-3 py-3 text-sm font-semibold transition-colors"
+                                [class]="
+                        selectedTime() === time
+                          ? 'border-madness-red bg-madness-red text-white'
+                          : 'border-[#303030] bg-[#101010] text-white hover:border-madness-red'
+                      ">
+                                {{ time }}
+                            </button>
+
+                            }
+
+                        </div>
+
+                        }
+
+                    </div>
+                    @if (submitted() && !canPreview()) {
+
+                    <p role="alert" class="mt-6 text-sm text-madness-red">
+                        Válassz edzőt, érvényes napot és
+                        kezdési időpontot!
+                    </p>
+
+                    }
+                    <button type="button" (click)="showPreview()"
+                        class="mt-8 inline-flex h-12 w-full items-center justify-between gap-4 rounded-lg bg-madness-red px-6 text-sm font-semibold text-white transition-colors hover:bg-red-700 sm:w-auto">
+                        Kiválasztás ellenőrzése
+
+                        <img src="/assets/icons/review-arrow-right.svg" alt="" aria-hidden="true" width="18"
+                            height="18" />
+                    </button>
+
+                </div>
+                <aside class="min-w-0 overflow-hidden rounded-xl border border-[#303030] bg-[#151515]">
+
+                    @if (selectedTrainer(); as trainer) {
+
+                    <div
+                        class="relative h-[260px] w-full overflow-hidden bg-gradient-to-br from-[#303030] to-[#151515]">
+
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="text-sm text-madness-muted">
+                                Fotó feltöltés alatt
+                            </span>
+                        </div>
+
+                        <img [src]="trainer.image" [alt]="trainer.lastName + ' ' + trainer.firstName"
+                            (error)="onTrainerImageError($event)" (load)="onTrainerImageLoad($event)"
+                            class="relative h-full w-full object-cover object-top" />
+
+                    </div>
+
+                    <div class="p-6">
+
+                        <p class="mb-3 text-xs uppercase text-madness-red">
+                            Kiválasztott edző
+                        </p>
+
+                        <h2 class="font-['Montserrat'] text-2xl font-extrabold uppercase">
+                            {{ trainer.lastName }}
+                            {{ trainer.firstName }}
+                        </h2>
+
+                        <p class="mt-3 text-sm text-madness-muted">
+                            {{ trainer.description }}
+                        </p>
+
+                        @if (trainer.bio) {
+
+                        <p class="mt-5 text-sm leading-relaxed text-madness-muted">
+                            {{ trainer.bio }}
+                        </p>
+
+                        }
+
+                        <a routerLink="/edzoink"
+                            class="mt-7 inline-block text-sm font-medium text-madness-red hover:underline">
+                            Edzőink megtekintése
+                        </a>
+
+                    </div>
+
+                    } @else {
+
+                    <div class="flex min-h-[300px] flex-col justify-center p-8">
+
+                        <h2 class="font-['Montserrat'] text-xl font-extrabold uppercase">
+                            Válassz edzőt!
+                        </h2>
+
+                        <p class="mt-4 text-sm leading-relaxed text-madness-muted">
+                            A kiválasztott edző neve, fényképe
+                            és bemutatkozása itt jelenik meg.
+                        </p>
+
+                    </div>
+
+                    }
+
+                </aside>
+
+            </div>
+            @if (previewVisible()) {
+
+            <section class="mt-8 rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-10" aria-live="polite">
+
+                <div class="mb-6 flex items-center gap-2">
+                    <span class="h-[2px] w-5 bg-madness-red"></span>
+
+                    <p class="text-xs uppercase text-madness-muted">
+                        Időpont-tervezet
+                    </p>
+                </div>
+
+                <h2 class="font-['Montserrat'] text-2xl font-extrabold uppercase">
+                    Kiválasztott adatok
+                </h2>
+
+                <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <div>
+
+                        <p class="mb-2 text-xs text-madness-muted">
+                            Személyi edző
+                        </p>
+
+                        <p class="text-sm font-semibold">
+                            {{ selectedTrainer()?.lastName }}
+                            {{ selectedTrainer()?.firstName }}
+                        </p>
+
+                    </div>
+                    <div>
+
+                        <p class="mb-2 text-xs text-madness-muted">
+                            Dátum
+                        </p>
+
+                        <p class="text-sm font-semibold">
+                            {{ selectedDateLabel() }}
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <p class="mb-2 text-xs text-madness-muted">
+                            Időtartam
+                        </p>
+
+                        <p class="text-sm font-semibold">
+                            {{ selectedDuration() }} perc
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <p class="mb-2 text-xs text-madness-muted">
+                            Kezdés – befejezés
+                        </p>
+
+                        <p class="text-sm font-semibold">
+                            {{ selectedTime() }}–{{ selectedEndTime() }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="mt-8 border-t border-[#303030] pt-5 text-sm leading-relaxed text-madness-muted">
+                    Ez csak az időpont-tervezet összefoglalója.
+                    Valódi foglalás nem történt.
+                </p>
+
+            </section>
+
+            }
+
+            }
+
+        </div>
+
+    </section>
+
+</main>

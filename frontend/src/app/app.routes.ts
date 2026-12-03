@@ -56,6 +56,12 @@ export const routes: Routes = [
         .then(m => m.GalleryComponent)
   },
   {
+    path: 'idopontfoglalas',
+    loadComponent: () =>
+      import('./features/booking/booking')
+        .then(m => m.BookingComponent)
+  },
+  {
     path: '**',
     redirectTo: ''
   }

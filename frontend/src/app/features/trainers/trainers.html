@@ -124,6 +124,25 @@
 
                                 </div>
 
+
+<!-- IDŐPONTFOGLALÁS AZ ADOTT EDZŐHÖZ -->
+<a
+  [routerLink]="['/idopontfoglalas']"
+  [queryParams]="{ edzo: trainer.id }"
+  class="mt-7 inline-flex h-12 w-full items-center justify-between gap-4 rounded-lg bg-madness-red px-6 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+>
+  Időpontfoglalás
+
+  <img
+    src="/assets/icons/review-arrow-right.svg"
+    alt=""
+    aria-hidden="true"
+    width="18"
+    height="18"
+  />
+</a>
+
+
                                 }
                                 @if (!trainer.phone && !trainer.email) {
                                 <p class="text-sm text-madness-muted">
