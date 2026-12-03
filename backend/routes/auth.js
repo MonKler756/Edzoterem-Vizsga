@@ -90,3 +90,23 @@ router.put(
       if (nev) {
         await run('UPDATE felhasznalok SET nev = ? WHERE id = ?', [nev, req.user.id]);
       }
+      if (jelszo) {
+        if (jelszo.length < 6) {
+          return res.status(400).json({ error: 'A jelszó legalább 6 karakter legyen' });
+        }
+        const titkositottJelszo = await bcrypt.hash(jelszo, 10);
+        await run('UPDATE felhasznalok SET jelszo = ? WHERE id = ?', [titkositottJelszo, req.user.id]);
+      }
+
+      const felhasznalo = await get(
+        'SELECT id, nev, email, szerepkor FROM felhasznalok WHERE id = ?',
+        [req.user.id]
+      );
+      res.json(felhasznalo);
+    } catch (hiba) {
+      next(hiba);
+    }
+  }
+);
+
+module.exports = router;
