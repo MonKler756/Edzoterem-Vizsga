@@ -86,7 +86,7 @@ POST http://localhost:3000/api/tagberletek
 Content-Type: application/json
 
 {
-  "user_id": 3,
+  "user_id": 4,
   "berlet_id": 2,
   "kezdet": "2026-12-02"
 }
@@ -102,7 +102,7 @@ POST http://localhost:3000/api/orak
 Content-Type: application/json
 
 {
-    "user_id": 3,
+    "user_id": 4,
     "trainer_id": 1,
     "datum": "2026-12-10",
     "idopont": "10:00"
@@ -142,7 +142,7 @@ POST http://localhost:3000/api/workouts
 Content-Type: application/json
 
 {
-    "user_id": 3,
+    "user_id": 4,
     "nev": "Mellizom edzés",
     "datum": "2026-12-10",
     "gyakorlatok": [
@@ -186,12 +186,12 @@ Content-Type: application/json
     "kezdet": "2026-12-02"
 }
 
-### Fizetés létrehozása
+### Fizetés hozzarendelese
 POST http://localhost:3000/api/fizetesek
 Content-Type: application/json
 
 {
-    "user_id": 3,
+    "user_id": 4,
     "user_berlet_id": 12,
     "osszeg": 15000,
     "fizetes_datuma": "2026-12-02",
