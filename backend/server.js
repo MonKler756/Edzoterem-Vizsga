@@ -1,5 +1,5 @@
-
 require('dotenv').config();
+require('./database/init');
 
 const express = require('express');
 const cors = require('cors');
@@ -12,6 +12,14 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
+function publicGet(req, res, next) {
+    if (req.method === 'GET') {
+        return next();
+    }
+
+    return verifyToken(req, res, next);
+}
 
 // Nyilvános alapútvonal
 app.get('/api', (req, res) => {
@@ -30,8 +38,8 @@ app.use('/api/users', verifyToken, require('./routes/user'));
 // Védett útvonalak
 app.use('/api/exercises', verifyToken, require('./routes/exercise'));
 app.use('/api/workouts', verifyToken, require('./routes/workout'));
-app.use('/api/berletek', verifyToken, require('./routes/berletek'));
-app.use('/api/edzok', verifyToken, require('./routes/edzok'));
+app.use('/api/berletek', publicGet, require('./routes/berletek'));
+app.use('/api/edzok', publicGet, require('./routes/edzok'));
 app.use('/api/orak', verifyToken, require('./routes/orak'));
 app.use('/api/tagberletek', verifyToken, require('./routes/tagberletek'));
 app.use('/api/tagok', verifyToken, require('./routes/tagok'));

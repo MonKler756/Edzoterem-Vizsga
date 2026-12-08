@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './shared/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -39,6 +40,7 @@ export const routes: Routes = [
   },
   {
     path: 'profil',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/profile/profile.component')
         .then(m => m.ProfileComponent)

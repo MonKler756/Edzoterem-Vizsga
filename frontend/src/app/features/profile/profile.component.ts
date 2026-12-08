@@ -3,7 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
-import { DemoSessionService } from '../../shared/services/demo-session.service';
+import { AuthService } from '../../shared/services/auth.service';
 
 interface ProfileMembership {
   id: number;
@@ -22,7 +22,7 @@ interface ProfileMembership {
 })
 export class ProfileComponent {
 
-  readonly session = inject(DemoSessionService);
+  readonly session = inject(AuthService);
   private readonly router = inject(Router);
 
   readonly activeMemberships = signal<ProfileMembership[]>([]);

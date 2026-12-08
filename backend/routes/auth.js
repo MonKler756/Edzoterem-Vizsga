@@ -56,7 +56,7 @@ router.post(
     }),
     async (req, res, next) => {
         try {
-            const { nev, email, jelszo } = req.body;
+            const { nev, email, jelszo, kor } = req.body;
 
             if (
                 !ervenyesNev(nev) ||
@@ -68,6 +68,11 @@ router.post(
                 });
             }
 
+            if (!Number.isInteger(kor) || kor < 1 || kor > 120) {
+                return res.status(400).json({
+                    error: 'Adj meg egy érvényes életkort (1–120)!'
+                });
+            }
             const tisztaNev = nev.trim();
             const tisztaEmail = email.trim().toLowerCase();
 
@@ -86,12 +91,23 @@ router.post(
 
             const eredmeny = await run(
                 `INSERT INTO users
-                    (nev, email, jelszo, szerepkor)
-                 VALUES (?, ?, ?, ?)`,
+                    (
+                        nev,
+                        email,
+                        jelszo,
+                        kor,
+                        fogyatekossag,
+                        kepessegi_szint,
+                        szerepkor
+                    )
+                VALUES (?, ?, ?, ?, ?, ?, ?)`,
                 [
                     tisztaNev,
                     tisztaEmail,
                     titkositottJelszo,
+                    kor,
+                    0,
+                    'Nincs megadva',
                     'felhasznalo'
                 ]
             );

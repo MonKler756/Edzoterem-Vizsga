@@ -16,7 +16,7 @@ import {
   MembershipsService
 } from '../../shared/services/memberships.service';
 
-import { DemoSessionService } from '../../shared/services/demo-session.service';
+import { AuthService } from '../../shared/services/auth.service';
 
 @Component({
   selector: 'app-checkout',
@@ -30,7 +30,7 @@ export class CheckoutComponent implements OnInit {
   private readonly membershipsService = inject(MembershipsService);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly session = inject(DemoSessionService);
+  readonly session = inject(AuthService);
 
   readonly membership = signal<Membership | null>(null);
   readonly loading = signal(true);
