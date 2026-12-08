@@ -161,6 +161,12 @@ addColumnIfMissing(
     "TEXT NOT NULL DEFAULT 'Kezdő'"
 );
 
+addColumnIfMissing(
+    'users',
+    'szerepkor',
+    "TEXT NOT NULL DEFAULT 'felhasznalo'"
+);
+
 console.log('Adatbázis és táblák létrehozva!');
 
 console.log('Edzőterem adatbázis és táblák létrehozva!');

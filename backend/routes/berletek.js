@@ -2,46 +2,78 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../database/database');
+const { requireAdmin } = require('../middleware/auth');
 
+// SEGÉDFÜGGVÉNY
+function ervenyesId(id) {
+    return /^\d+$/.test(String(id)) &&
+        Number.isSafeInteger(Number(id)) &&
+        Number(id) > 0;
+}
+
+// ÖSSZES BÉRLET LEKÉRDEZÉSE
 router.get('/', (req, res) => {
     try {
-        const berletek = db.prepare(
-            'SELECT * FROM berlet'
-        ).all();
+        const berletek = db.prepare(`
+            SELECT *
+            FROM berlet
+            ORDER BY id
+        `).all();
 
         res.json(berletek);
     } catch (error) {
         console.error(error);
+
         res.status(500).json({
             error: 'Hiba a bérletek lekérésekor!'
         });
     }
 });
 
+// EGY BÉRLET LEKÉRDEZÉSE ID ALAPJÁN
 router.get('/:id', (req, res) => {
-    const berlet = db.prepare(
-        'SELECT * FROM berlet WHERE id = ?'
-    ).get(req.params.id);
+    try {
+        const id = req.params.id;
 
-    if (!berlet) {
-        return res.status(404).json({
-            error: 'Nem található ilyen bérlet!'
+        if (!ervenyesId(id)) {
+            return res.status(400).json({
+                error: 'Érvénytelen bérletazonosító!'
+            });
+        }
+
+        const berlet = db.prepare(`
+            SELECT *
+            FROM berlet
+            WHERE id = ?
+        `).get(Number(id));
+
+        if (!berlet) {
+            return res.status(404).json({
+                error: 'Nem található ilyen bérlet!'
+            });
+        }
+
+        res.json(berlet);
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            error: 'Hiba a bérlet lekérésekor!'
         });
     }
-
-    res.json(berlet);
 });
 
-router.post('/', (req, res) => {
+// ÚJ BÉRLET LÉTREHOZÁSA - CSAK ADMIN
+router.post('/', requireAdmin, (req, res) => {
     try {
         const { nev, ar, idotartam } = req.body;
 
         if (
-            !nev ||
-            ar === undefined ||
-            idotartam === undefined ||
-            !Number.isInteger(ar) ||
-            !Number.isInteger(idotartam) ||
+            typeof nev !== 'string' ||
+            nev.trim().length === 0 ||
+            nev.trim().length > 100 ||
+            !Number.isSafeInteger(ar) ||
+            !Number.isSafeInteger(idotartam) ||
             ar < 0 ||
             idotartam <= 0
         ) {
@@ -53,7 +85,7 @@ router.post('/', (req, res) => {
         const result = db.prepare(`
             INSERT INTO berlet (nev, ar, idotartam)
             VALUES (?, ?, ?)
-        `).run(nev, ar, idotartam);
+        `).run(nev.trim(), ar, idotartam);
 
         res.status(201).json({
             message: 'Bérlet sikeresen létrehozva!',
@@ -61,49 +93,78 @@ router.post('/', (req, res) => {
         });
     } catch (error) {
         console.error(error);
+
         res.status(500).json({
             error: 'Hiba a bérlet létrehozásakor!'
         });
     }
 });
 
-router.put('/:id', (req, res) => {
-    const { nev, ar, idotartam } = req.body;
+// BÉRLET MÓDOSÍTÁSA - CSAK ADMIN
+router.put('/:id', requireAdmin, (req, res) => {
+    try {
+        const id = req.params.id;
+        const { nev, ar, idotartam } = req.body;
 
-    if (
-        !nev ||
-        !Number.isInteger(ar) ||
-        !Number.isInteger(idotartam) ||
-        ar < 0 ||
-        idotartam <= 0
-    ) {
-        return res.status(400).json({
-            error: 'Adj meg érvényes adatokat!'
+        if (!ervenyesId(id)) {
+            return res.status(400).json({
+                error: 'Érvénytelen bérletazonosító!'
+            });
+        }
+
+        if (
+            typeof nev !== 'string' ||
+            nev.trim().length === 0 ||
+            nev.trim().length > 100 ||
+            !Number.isSafeInteger(ar) ||
+            !Number.isSafeInteger(idotartam) ||
+            ar < 0 ||
+            idotartam <= 0
+        ) {
+            return res.status(400).json({
+                error: 'Adj meg érvényes adatokat!'
+            });
+        }
+
+        const result = db.prepare(`
+            UPDATE berlet
+            SET nev = ?, ar = ?, idotartam = ?
+            WHERE id = ?
+        `).run(nev.trim(), ar, idotartam, Number(id));
+
+        if (result.changes === 0) {
+            return res.status(404).json({
+                error: 'Nem található ilyen bérlet!'
+            });
+        }
+
+        res.json({
+            message: 'Bérlet sikeresen módosítva!'
+        });
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            error: 'Hiba a bérlet módosításakor!'
         });
     }
-
-    const result = db.prepare(`
-        UPDATE berlet
-        SET nev = ?, ar = ?, idotartam = ?
-        WHERE id = ?
-    `).run(nev, ar, idotartam, req.params.id);
-
-    if (result.changes === 0) {
-        return res.status(404).json({
-            error: 'Nem található ilyen bérlet!'
-        });
-    }
-
-    res.json({
-        message: 'Bérlet sikeresen módosítva!'
-    });
 });
 
-router.delete('/:id', (req, res) => {
+// BÉRLET TÖRLÉSE - CSAK ADMIN
+router.delete('/:id', requireAdmin, (req, res) => {
     try {
-        const result = db.prepare(
-            'DELETE FROM berlet WHERE id = ?'
-        ).run(req.params.id);
+        const id = req.params.id;
+
+        if (!ervenyesId(id)) {
+            return res.status(400).json({
+                error: 'Érvénytelen bérletazonosító!'
+            });
+        }
+
+        const result = db.prepare(`
+            DELETE FROM berlet
+            WHERE id = ?
+        `).run(Number(id));
 
         if (result.changes === 0) {
             return res.status(404).json({
@@ -116,8 +177,15 @@ router.delete('/:id', (req, res) => {
         });
     } catch (error) {
         console.error(error);
-        res.status(409).json({
-            error: 'A bérlet nem törölhető, mert már taghoz van rendelve!'
+
+        if (error.code === 'SQLITE_CONSTRAINT_FOREIGNKEY') {
+            return res.status(409).json({
+                error: 'A bérlet nem törölhető, mert már taghoz van rendelve!'
+            });
+        }
+
+        res.status(500).json({
+            error: 'Hiba történt a bérlet törlésekor!'
         });
     }
 });
