@@ -36,19 +36,73 @@
       </div>
     </div>
 
-    <button type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-controls="mobile-navigation"
-      aria-label="Navigációs menü"
-      class="rounded-md border border-zinc-700 p-3 transition hover:border-madness-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-madness-red lg:hidden">
-      @if (menuOpen()) {
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+
+<div class="flex items-center gap-2 lg:hidden">
+
+  <!-- KIJELENTKEZÉS MOBILON -->
+  @if (session.isLoggedIn()) {
+    <button
+      type="button"
+      (click)="logout()"
+      aria-label="Kijelentkezés"
+      title="Kijelentkezés"
+      class="flex h-11 w-11 items-center justify-center rounded-md border border-zinc-700 text-white transition-colors hover:border-madness-red hover:bg-madness-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-madness-red"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <polyline points="16 17 21 12 16 7" />
+        <line x1="21" y1="12" x2="9" y2="12" />
+      </svg>
+    </button>
+  }
+
+  <!-- HAMBURGER MENÜ -->
+  <button
+    type="button"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="mobile-navigation"
+    aria-label="Navigációs menü"
+    class="rounded-md border border-zinc-700 p-3 transition hover:border-madness-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-madness-red"
+  >
+    @if (menuOpen()) {
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
         <path d="M6 6l12 12M18 6L6 18" />
       </svg>
-      } @else {
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    } @else {
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
         <path d="M4 6h16M4 12h16M4 18h16" />
       </svg>
-      }
-    </button>
+    }
+  </button>
+
+</div>
+
   </div>
 
   <div class="hidden border-t border-white/10 lg:block">
@@ -92,6 +146,19 @@
           </span>
 
         </a>
+
+
+        <!-- KIJELENTKEZÉS – ASZTALI NÉZET -->
+        <button type="button" (click)="logout()" aria-label="Kijelentkezés" title="Kijelentkezés"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#303030] text-white transition-colors hover:border-madness-red hover:bg-madness-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-madness-red">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </button>
+
 
         } @else {
 

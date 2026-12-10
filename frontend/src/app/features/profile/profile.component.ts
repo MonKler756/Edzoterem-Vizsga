@@ -17,7 +17,6 @@ import {
 } from '@angular/common/http';
 
 import {
-  Router,
   RouterLink
 } from '@angular/router';
 
@@ -52,7 +51,6 @@ export class ProfileComponent implements OnInit {
 
   readonly session = inject(AuthService);
 
-  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
   // A bérleteket később kötjük a backendhez.
@@ -276,12 +274,4 @@ export class ProfileComponent implements OnInit {
     return fallback;
   }
 
-  // ==========================================
-  // KIJELENTKEZÉS
-  // ==========================================
-
-  logout(): void {
-    this.session.logout();
-    void this.router.navigateByUrl('/');
-  }
 }

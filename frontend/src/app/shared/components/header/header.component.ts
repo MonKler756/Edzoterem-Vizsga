@@ -1,7 +1,7 @@
 
 import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -13,6 +13,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 export class HeaderComponent {
 
   readonly session = inject(AuthService);
+  private readonly router = inject(Router);
 
   menuOpen = signal(false);
 
@@ -31,5 +32,11 @@ export class HeaderComponent {
 
   closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  logout(): void {
+    this.session.logout();
+    this.closeMenu();
+    void this.router.navigateByUrl('/');
   }
 }
