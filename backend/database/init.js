@@ -29,13 +29,32 @@ db.exec(`
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         user_id INTEGER NOT NULL,
         berlet_id INTEGER NOT NULL,
-        kezdet TEXT NOT NULL,
-        lejarat TEXT NOT NULL,
-        statusz TEXT NOT NULL DEFAULT 'aktiv'
-            CHECK (statusz IN ('aktiv', 'lejart', 'lemondott')),
+
+        berlet_nev TEXT NOT NULL,
+        ar INTEGER NOT NULL CHECK (ar >= 0),
+        idotartam INTEGER NOT NULL CHECK (idotartam > 0),
+
+        letrehozva TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        kezdet TEXT,
+        lejarat TEXT,
+
+        statusz TEXT NOT NULL DEFAULT 'fizetesre_var'
+            CHECK (
+                statusz IN (
+                    'fizetesre_var',
+                    'aktiv',
+                    'lejart',
+                    'lemondott'
+                )
+            ),
+
         FOREIGN KEY (user_id) REFERENCES users(id),
         FOREIGN KEY (berlet_id) REFERENCES berlet(id)
     );
+
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_fuggo_user_berlet
+    ON user_berletek(user_id, berlet_id)
+    WHERE statusz = 'fizetesre_var';
 
     -- 4. GYAKORLATOK
     CREATE TABLE IF NOT EXISTS exercises (

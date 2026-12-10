@@ -16,6 +16,7 @@ import {
 } from '@angular/common/http';
 
 import {
+  ActivatedRoute,
   Router,
   RouterLink
 } from '@angular/router';
@@ -43,6 +44,7 @@ export class AuthComponent {
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly route = inject(ActivatedRoute);
 
   readonly mode = signal<'login' | 'register'>('login');
   readonly loading = signal(false);
@@ -159,7 +161,15 @@ export class AuthComponent {
 
           // Sikeres belépés/regisztráció után
           // visszatérünk a Sport Madness főoldalra.
-          void this.router.navigateByUrl('/');
+          const returnUrl =
+          this.route.snapshot.queryParamMap.get('returnUrl');
+
+          const target =
+            returnUrl && /^\/vasarlas\/[1-9]\d*$/.test(returnUrl)
+              ? returnUrl
+              : '/';
+
+          void this.router.navigateByUrl(target);
         },
 
         error: (error: unknown) => {
