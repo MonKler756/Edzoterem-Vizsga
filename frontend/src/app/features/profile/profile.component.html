@@ -59,13 +59,77 @@
 
           </div>
 
-          <button
+                    <button
             type="button"
             (click)="logout()"
             class="mt-8 rounded-lg border border-[#303030] px-5 py-3 text-sm transition-colors hover:border-madness-red hover:text-madness-red"
           >
             Kijelentkezés
           </button>
+
+
+<!-- NÉVMÓDOSÍTÁS -->
+<form
+  #nameForm="ngForm"
+  (ngSubmit)="saveName(nameForm)"
+  class="mt-8 border-t border-[#303030] pt-6"
+  novalidate
+>
+
+  <h3 class="text-sm font-bold uppercase text-white">
+    Név módosítása
+  </h3>
+
+  <label
+    for="profile-name"
+    class="mb-2 mt-5 block text-sm text-[#A7A7A7]"
+  >
+    Teljes név
+  </label>
+
+  <input
+    id="profile-name"
+    type="text"
+    name="nev"
+    [(ngModel)]="nameData.nev"
+    #nameField="ngModel"
+    required
+    minlength="2"
+    maxlength="100"
+    autocomplete="name"
+    class="h-12 w-full rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm text-white outline-none focus:border-madness-red"
+  />
+
+  @if (nameField.invalid && nameField.touched) {
+    <p class="mt-2 text-xs text-madness-red">
+      A név legalább 2 és legfeljebb 100 karakter lehet.
+    </p>
+  }
+
+  @if (nameError()) {
+    <p role="alert" class="mt-4 text-sm text-madness-red">
+      {{ nameError() }}
+    </p>
+  }
+
+  @if (nameMessage()) {
+    <p
+      role="status"
+      class="mt-4 rounded-lg border border-[#303030] bg-[#202020] p-4 text-sm text-white"
+    >
+      {{ nameMessage() }}
+    </p>
+  }
+
+  <button
+    type="submit"
+    [disabled]="nameLoading()"
+    class="mt-5 h-12 w-full rounded-lg bg-madness-red px-5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+  >
+    {{ nameLoading() ? 'Mentés...' : 'Név mentése' }}
+  </button>
+
+</form>
 
         </section>
 
@@ -136,99 +200,143 @@
 
         </section>
 
-        <section class="rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8">
+        
+<section
+  class="rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8"
+>
 
-          <h2 class="font-['Montserrat'] text-xl font-extrabold uppercase">
-            Jelszóváltoztatás
-          </h2>
+  <h2 class="font-['Montserrat'] text-xl font-extrabold uppercase">
+    Jelszóváltoztatás
+  </h2>
 
-          <p class="mt-4 text-sm leading-relaxed text-[#A7A7A7]">
-            Itt a jelszóváltoztatási űrlap működését
-            tudod kipróbálni. Kizárólag kitalált tesztjelszót használj!
-          </p>
+  <p class="mt-4 text-sm leading-relaxed text-[#A7A7A7]">
+    Fiókod biztonsága érdekében add meg a jelenlegi
+    jelszavadat, majd válassz egy új jelszót.
+  </p>
 
-          <form
-            #passwordForm="ngForm"
-            (ngSubmit)="checkPassword(passwordForm)"
-            class="mt-8 flex flex-col gap-5"
-            novalidate
-          >
+  <form
+    #passwordForm="ngForm"
+    (ngSubmit)="changePassword(passwordForm)"
+    class="mt-8 flex flex-col gap-5"
+    novalidate
+  >
 
-            <div class="flex flex-col gap-2">
+    <!-- JELENLEGI JELSZÓ -->
+    <div class="flex flex-col gap-2">
 
-              <label for="new-password" class="text-sm">
-                Új tesztjelszó
-              </label>
+      <label for="current-password" class="text-sm">
+        Jelenlegi jelszó
+      </label>
 
-              <input
-                id="new-password"
-                type="password"
-                name="newPassword"
-                [(ngModel)]="passwordData.newPassword"
-                #newPasswordField="ngModel"
-                required
-                minlength="8"
-                autocomplete="off"
-                placeholder="Legalább 8 karakter"
-                class="h-12 rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm outline-none focus:border-madness-red"
-              />
+      <input
+        id="current-password"
+        type="password"
+        name="currentPassword"
+        [(ngModel)]="passwordData.currentPassword"
+        #currentField="ngModel"
+        required
+        autocomplete="current-password"
+        placeholder="Jelenlegi jelszavad"
+        class="h-12 rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm text-white outline-none focus:border-madness-red"
+      />
 
-              @if (newPasswordField.invalid && newPasswordField.touched) {
-                <p class="text-xs text-madness-red">
-                  Legalább 8 karakter szükséges.
-                </p>
-              }
+      @if (currentField.invalid && currentField.touched) {
+        <p class="text-xs text-madness-red">
+          Add meg a jelenlegi jelszavadat!
+        </p>
+      }
 
-            </div>
+    </div>
 
-            <div class="flex flex-col gap-2">
+    <!-- ÚJ JELSZÓ -->
+    <div class="flex flex-col gap-2">
 
-              <label for="confirm-password" class="text-sm">
-                Új tesztjelszó megerősítése
-              </label>
+      <label for="new-password" class="text-sm">
+        Új jelszó
+      </label>
 
-              <input
-                id="confirm-password"
-                type="password"
-                name="confirmPassword"
-                [(ngModel)]="passwordData.confirmPassword"
-                #confirmField="ngModel"
-                required
-                autocomplete="off"
-                placeholder="Jelszó ismét"
-                class="h-12 rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm outline-none focus:border-madness-red"
-              />
+      <input
+        id="new-password"
+        type="password"
+        name="newPassword"
+        [(ngModel)]="passwordData.newPassword"
+        #newPasswordField="ngModel"
+        required
+        minlength="8"
+        autocomplete="new-password"
+        placeholder="Legalább 8 karakter"
+        class="h-12 rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm text-white outline-none focus:border-madness-red"
+      />
 
-              @if (confirmField.invalid && confirmField.touched) {
-                <p class="text-xs text-madness-red">
-                  Erősítsd meg a tesztjelszót!
-                </p>
-              }
+      @if (newPasswordField.invalid && newPasswordField.touched) {
+        <p class="text-xs text-madness-red">
+          Az új jelszó legalább 8 karakter legyen!
+        </p>
+      }
 
-            </div>
+    </div>
 
-            @if (passwordError()) {
-              <p role="alert" class="text-sm text-madness-red">
-                {{ passwordError() }}
-              </p>
-            }
+    <!-- ÚJ JELSZÓ MEGERŐSÍTÉSE -->
+    <div class="flex flex-col gap-2">
 
-            @if (passwordMessage()) {
-              <p role="status" class="rounded-lg bg-[#202020] p-4 text-sm text-white">
-                {{ passwordMessage() }}
-              </p>
-            }
+      <label for="confirm-password" class="text-sm">
+        Új jelszó megerősítése
+      </label>
 
-            <button
-              type="submit"
-              class="h-12 rounded-lg bg-madness-red px-5 text-sm font-semibold text-white hover:bg-red-700"
-            >
-              Tesztadatok ellenőrzése
-            </button>
+      <input
+        id="confirm-password"
+        type="password"
+        name="confirmPassword"
+        [(ngModel)]="passwordData.confirmPassword"
+        #confirmField="ngModel"
+        required
+        autocomplete="new-password"
+        placeholder="Új jelszó ismét"
+        class="h-12 rounded-lg border border-[#303030] bg-[#101010] px-4 text-sm text-white outline-none focus:border-madness-red"
+      />
 
-          </form>
+      @if (confirmField.invalid && confirmField.touched) {
+        <p class="text-xs text-madness-red">
+          Erősítsd meg az új jelszót!
+        </p>
+      }
 
-        </section>
+    </div>
+
+    <!-- HIBAÜZENET -->
+    @if (passwordError()) {
+      <p role="alert" class="text-sm text-madness-red">
+        {{ passwordError() }}
+      </p>
+    }
+
+    <!-- SIKERÜZENET -->
+    @if (passwordMessage()) {
+      <p
+        role="status"
+        class="rounded-lg border border-[#303030] bg-[#202020] p-4 text-sm text-white"
+      >
+        {{ passwordMessage() }}
+      </p>
+    }
+
+    <!-- MENTÉS -->
+    <button
+      type="submit"
+      [disabled]="passwordLoading()"
+      class="h-12 rounded-lg bg-madness-red px-5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {{
+        passwordLoading()
+          ? 'Jelszó módosítása...'
+          : 'Jelszó megváltoztatása'
+      }}
+    </button>
+
+  </form>
+
+</section>
+
 
         <section class="rounded-xl border border-[#303030] bg-[#151515] p-6 md:p-8">
 

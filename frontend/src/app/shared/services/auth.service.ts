@@ -48,6 +48,11 @@ interface AuthResponse {
   token: string;
 }
 
+interface ProfileUpdateResponse {
+  message: string;
+  felhasznalo: AuthUser;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -163,6 +168,46 @@ export class AuthService {
 
     );
   }
+
+
+  // ==========================================
+  // NÉV MÓDOSÍTÁSA
+  // ==========================================
+
+  updateName(nev: string): Observable<AuthUser> {
+    return this.http.put<ProfileUpdateResponse>(
+      `${this.apiUrl}/profil`,
+      { nev }
+    ).pipe(
+      map(response => response.felhasznalo),
+
+      tap(user => {
+        // A fejléc és profil azonnal frissül.
+        this.currentUser.set(user);
+      })
+    );
+  }
+
+  // ==========================================
+  // JELSZÓ MÓDOSÍTÁSA
+  // ==========================================
+
+  changePassword(
+    jelenlegiJelszo: string,
+    ujJelszo: string
+  ): Observable<void> {
+    return this.http.put<ProfileUpdateResponse>(
+      `${this.apiUrl}/profil`,
+      {
+        jelenlegiJelszo,
+        jelszo: ujJelszo
+      }
+    ).pipe(
+      map(() => undefined)
+    );
+  }
+
+
 
   logout(): void {
 

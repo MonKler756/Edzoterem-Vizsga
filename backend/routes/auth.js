@@ -217,78 +217,125 @@ router.get('/profil', verifyToken, async (req, res, next) => {
 // SAJÁT PROFIL MÓDOSÍTÁSA
 // PUT /api/auth/profil
 router.put(
-    '/profil',
-    verifyToken,
-    validate({
-        nev: '?string',
-        jelszo: '?string'
-    }),
-    async (req, res, next) => {
-        try {
-            const { nev, jelszo } = req.body;
+  '/profil',
+  verifyToken,
+  validate({
+    nev: '?string',
+    jelszo: '?string',
+    jelenlegiJelszo: '?string'
+  }),
+  async (req, res, next) => {
+    try {
+      const { nev, jelszo, jelenlegiJelszo } = req.body;
 
-            // Legalább egy módosítandó adat szükséges.
-            if (nev === undefined && jelszo === undefined) {
-                return res.status(400).json({
-                    error: 'Legalább egy módosítandó adatot meg kell adni!'
-                });
-            }
+      if (nev === undefined && jelszo === undefined) {
+        return res.status(400).json({
+          error: 'Nem adtál meg módosítandó adatot.'
+        });
+      }
 
-            if (nev !== undefined && !ervenyesNev(nev)) {
-                return res.status(400).json({
-                    error: 'A név legalább 2 és legfeljebb 100 karakter legyen!'
-                });
-            }
+      if (nev !== undefined && !ervenyesNev(nev)) {
+        return res.status(400).json({
+          error: 'A név 2–100 karakter hosszú legyen.'
+        });
+      }
 
-            if (jelszo !== undefined && !ervenyesJelszo(jelszo)) {
-                return res.status(400).json({
-                    error: 'A jelszó legalább 6 karakter legyen!'
-                });
-            }
+      if (
+        jelszo !== undefined &&
+        (
+          !ervenyesJelszo(jelszo) ||
+          jelszo.length < 8 ||
+          Buffer.byteLength(jelszo, 'utf8') > 72
+        )
+      ) {
+        return res.status(400).json({
+          error: 'Az új jelszó legalább 8 karakter és legfeljebb 72 bájt legyen.'
+        });
+      }
 
-            const letezoFelhasznalo = await get(
-                'SELECT id FROM users WHERE id = ?',
-                [req.user.id]
-            );
+      const felhasznalo = await get(
+        'SELECT id, jelszo FROM users WHERE id = ?',
+        [req.user.id]
+      );
 
-            if (!letezoFelhasznalo) {
-                return res.status(404).json({
-                    error: 'Felhasználó nem található!'
-                });
-            }
+      if (!felhasznalo) {
+        return res.status(404).json({
+          error: 'Felhasználó nem található.'
+        });
+      }
 
-            if (nev !== undefined) {
-                await run(
-                    'UPDATE users SET nev = ? WHERE id = ?',
-                    [nev.trim(), req.user.id]
-                );
-            }
-
-            if (jelszo !== undefined) {
-                const titkositottJelszo = await bcrypt.hash(jelszo, 10);
-
-                await run(
-                    'UPDATE users SET jelszo = ? WHERE id = ?',
-                    [titkositottJelszo, req.user.id]
-                );
-            }
-
-            const frissitettFelhasznalo = await get(
-                `SELECT id, nev, email, kor,
-                        fogyatekossag, kepessegi_szint, szerepkor
-                 FROM users
-                 WHERE id = ?`,
-                [req.user.id]
-            );
-
-            res.json({
-                message: 'Profil sikeresen módosítva!',
-                felhasznalo: frissitettFelhasznalo
-            });
-        } catch (hiba) {
-            next(hiba);
+      // Jelszócsere esetén a jelenlegi jelszó is kötelező.
+      if (jelszo !== undefined) {
+        if (
+          typeof jelenlegiJelszo !== 'string' ||
+          jelenlegiJelszo.length === 0
+        ) {
+          return res.status(400).json({
+            error: 'Add meg a jelenlegi jelszavadat.'
+          });
         }
+
+        const egyezik = await bcrypt.compare(
+          jelenlegiJelszo,
+          felhasznalo.jelszo
+        );
+
+        if (!egyezik) {
+          return res.status(401).json({
+            error: 'Hibás jelenlegi jelszó.'
+          });
+        }
+
+        const ugyanaz = await bcrypt.compare(
+          jelszo,
+          felhasznalo.jelszo
+        );
+
+        if (ugyanaz) {
+          return res.status(400).json({
+            error: 'Az új jelszó nem egyezhet meg a régivel.'
+          });
+        }
+      }
+
+      // Névmódosítás
+      if (nev !== undefined) {
+        await run(
+          'UPDATE users SET nev = ? WHERE id = ?',
+          [nev.trim(), req.user.id]
+        );
+      }
+
+      // Jelszó módosítása bcrypt hashként
+      if (jelszo !== undefined) {
+        const titkositottJelszo = await bcrypt.hash(
+          jelszo,
+          10
+        );
+
+        await run(
+          'UPDATE users SET jelszo = ? WHERE id = ?',
+          [titkositottJelszo, req.user.id]
+        );
+      }
+
+      const frissitettFelhasznalo = await get(
+        `SELECT id, nev, email, kor,
+                fogyatekossag, kepessegi_szint, szerepkor
+         FROM users
+         WHERE id = ?`,
+        [req.user.id]
+      );
+
+      res.json({
+        message: 'Profil sikeresen módosítva!',
+        felhasznalo: frissitettFelhasznalo
+      });
+
+    } catch (hiba) {
+      next(hiba);
     }
+  }
 );
 
 module.exports = router;

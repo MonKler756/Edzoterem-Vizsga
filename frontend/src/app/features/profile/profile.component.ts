@@ -1,9 +1,37 @@
 
-import { Component, inject, signal } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import {
+  Component,
+  DestroyRef,
+  OnInit,
+  inject,
+  signal
+} from '@angular/core';
 
-import { AuthService } from '../../shared/services/auth.service';
+import {
+  FormsModule,
+  NgForm
+} from '@angular/forms';
+
+import {
+  HttpErrorResponse
+} from '@angular/common/http';
+
+import {
+  Router,
+  RouterLink
+} from '@angular/router';
+
+import {
+  finalize
+} from 'rxjs';
+
+import {
+  takeUntilDestroyed
+} from '@angular/core/rxjs-interop';
+
+import {
+  AuthService
+} from '../../shared/services/auth.service';
 
 interface ProfileMembership {
   id: number;
@@ -20,22 +48,109 @@ interface ProfileMembership {
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css'
 })
-export class ProfileComponent {
+export class ProfileComponent implements OnInit {
 
   readonly session = inject(AuthService);
-  private readonly router = inject(Router);
 
-  readonly activeMemberships = signal<ProfileMembership[]>([]);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+
+  // A bérleteket később kötjük a backendhez.
+  readonly activeMemberships =
+    signal<ProfileMembership[]>([]);
+
+  // ==========================================
+  // NÉVMÓDOSÍTÁS
+  // ==========================================
+
+  nameData = {
+    nev: ''
+  };
+
+  readonly nameLoading = signal(false);
+  readonly nameError = signal('');
+  readonly nameMessage = signal('');
+
+  ngOnInit(): void {
+    this.nameData.nev =
+      this.session.currentUser()?.nev ?? '';
+  }
+
+  saveName(form: NgForm): void {
+
+    if (this.nameLoading()) {
+      return;
+    }
+
+    this.nameError.set('');
+    this.nameMessage.set('');
+
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      return;
+    }
+
+    const nev = this.nameData.nev.trim();
+
+    if (nev.length < 2 || nev.length > 100) {
+      this.nameError.set(
+        'A név 2–100 karakter hosszú legyen.'
+      );
+      return;
+    }
+
+    if (nev === this.session.displayName()) {
+      this.nameMessage.set('A név nem változott.');
+      return;
+    }
+
+    this.nameLoading.set(true);
+
+    this.session.updateName(nev)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.nameLoading.set(false))
+      )
+      .subscribe({
+        next: user => {
+          this.nameData.nev = user.nev;
+
+          this.nameMessage.set(
+            'A nevedet sikeresen módosítottuk!'
+          );
+        },
+
+        error: error => {
+          this.nameError.set(
+            this.getErrorMessage(
+              error,
+              'Nem sikerült módosítani a nevet.'
+            )
+          );
+        }
+      });
+  }
+
+  // ==========================================
+  // JELSZÓVÁLTOZTATÁS
+  // ==========================================
 
   passwordData = {
+    currentPassword: '',
     newPassword: '',
     confirmPassword: ''
   };
 
+  readonly passwordLoading = signal(false);
   readonly passwordError = signal('');
   readonly passwordMessage = signal('');
 
-  checkPassword(form: NgForm): void {
+  changePassword(form: NgForm): void {
+
+    if (this.passwordLoading()) {
+      return;
+    }
+
     this.passwordError.set('');
     this.passwordMessage.set('');
 
@@ -44,26 +159,126 @@ export class ProfileComponent {
       return;
     }
 
-    if (
-      this.passwordData.newPassword !==
-      this.passwordData.confirmPassword
-    ) {
-      this.passwordError.set('A két jelszó nem egyezik.');
+    const {
+      currentPassword,
+      newPassword,
+      confirmPassword
+    } = this.passwordData;
+
+    if (!currentPassword) {
+      this.passwordError.set(
+        'Add meg a jelenlegi jelszavadat.'
+      );
       return;
     }
 
-    this.passwordMessage.set(
-      'Az új tesztjelszó megfelel a megadott feltételeknek. ' +
-      'A tényleges jelszóváltoztatás a backend bekötése után lesz elérhető.'
-    );
+    if (newPassword.length < 8) {
+      this.passwordError.set(
+        'Az új jelszó legalább 8 karakter legyen.'
+      );
+      return;
+    }
 
-    this.passwordData = {
-      newPassword: '',
-      confirmPassword: ''
-    };
+    if (newPassword !== confirmPassword) {
+      this.passwordError.set(
+        'A két új jelszó nem egyezik.'
+      );
+      return;
+    }
 
-    form.resetForm();
+    if (newPassword === currentPassword) {
+      this.passwordError.set(
+        'Az új jelszó nem egyezhet meg a régivel.'
+      );
+      return;
+    }
+
+    this.passwordLoading.set(true);
+
+    this.session
+      .changePassword(currentPassword, newPassword)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.passwordLoading.set(false))
+      )
+      .subscribe({
+        next: () => {
+
+          this.passwordData = {
+            currentPassword: '',
+            newPassword: '',
+            confirmPassword: ''
+          };
+
+          form.resetForm({
+            currentPassword: '',
+            newPassword: '',
+            confirmPassword: ''
+          });
+
+          this.passwordMessage.set(
+            'A jelszavad sikeresen megváltozott!'
+          );
+        },
+
+        error: error => {
+          this.passwordError.set(
+            this.getErrorMessage(
+              error,
+              'Nem sikerült módosítani a jelszót.'
+            )
+          );
+        }
+      });
   }
+
+  // ==========================================
+  // HIBAKEZELÉS
+  // ==========================================
+
+  private getErrorMessage(
+    error: unknown,
+    fallback: string
+  ): string {
+
+    if (!(error instanceof HttpErrorResponse)) {
+      return fallback;
+    }
+
+    if (error.status === 0) {
+      return 'Nem érhető el a backend szerver.';
+    }
+
+    const response = error.error as {
+      error?: unknown;
+      errors?: unknown;
+    } | null;
+
+    if (typeof response?.error === 'string') {
+      return response.error;
+    }
+
+    if (Array.isArray(response?.errors)) {
+      const messages = response.errors.filter(
+        (item: unknown): item is string =>
+          typeof item === 'string'
+      );
+
+      if (messages.length > 0) {
+        return messages.join(' ');
+      }
+    }
+
+    if (error.status === 401) {
+      return 'Hibás jelenlegi jelszó vagy lejárt munkamenet.';
+    }
+
+    return fallback;
+  }
+
+  // ==========================================
+  // KIJELENTKEZÉS
+  // ==========================================
 
   logout(): void {
     this.session.logout();
